@@ -35,6 +35,32 @@ Atualmente estou construindo meu portfólio com projetos práticos envolvendo de
 - VS Code
 - npm
 
+## Projetos publicados
+
+### Deskflow SyncFix
+
+Projeto open source independente para correção de problemas de sincronização entre computadores Linux utilizando Deskflow e X11.
+
+**Principais funcionalidades:**
+
+- Sincronização bidirecional do Caps Lock.
+- Correção de atalhos de teclado.
+- Compartilhamento de textos UTF-8 e imagens PNG via SSH.
+- Recuperação seletiva de teclas modificadoras.
+- Testes automatizados em ambientes isolados.
+- Integração contínua com GitHub Actions.
+- Documentação bilíngue.
+
+**Tecnologias:** C++, Python, Bash, Linux, X11, XKB, OpenSSH, Git e GitHub Actions.
+
+**Repositório:** https://github.com/lucasteixeira31/deskflow-syncfix
+
+**Release:** https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0
+
+**Validação:** cinco jobs aprovados no GitHub Actions.
+
+O desenvolvimento foi assistido por IA. O responsável pelo projeto definiu os requisitos e realizou a homologação física da instalação original.
+
 ## Projetos em desenvolvimento
 
 ### Sistema Administrativo
