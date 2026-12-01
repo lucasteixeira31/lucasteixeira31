@@ -16,18 +16,6 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 </details>
 
 <details>
-<summary><strong>🎓 &nbsp; Academic projects</strong></summary>
-
-<br />
-
-<!-- BEGIN AUTO ACADEMIC -->
-- [Algorithms and Data Structures II](https://github.com/lucasteixeira31/Algoritimos-e-Estrutura-de-Dados-II)
-- [Interdisciplinary Project II — Back-End](https://github.com/lucasteixeira31/TrabalhoInterdiciplinar-2026)
-<!-- END AUTO ACADEMIC -->
-
-</details>
-
-<details>
 <summary><strong>🛠️ &nbsp; In development</strong></summary>
 
 <!-- BEGIN AUTO PROJECTS -->
@@ -128,6 +116,18 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 <br />
 
 - [Deskflow — X11 clipboard preservation (Discussion #10444)](https://github.com/deskflow/deskflow/discussions/10444) — bug investigation, tested fix proposed, and upstream discussion. Submission pending.
+
+</details>
+
+<details>
+<summary><strong>🎓 &nbsp; Academic projects</strong></summary>
+
+<br />
+
+<!-- BEGIN AUTO ACADEMIC -->
+- [Algorithms and Data Structures II](https://github.com/lucasteixeira31/Algoritimos-e-Estrutura-de-Dados-II)
+- [Interdisciplinary Project II — Back-End](https://github.com/lucasteixeira31/TrabalhoInterdiciplinar-2026)
+<!-- END AUTO ACADEMIC -->
 
 </details>
 
