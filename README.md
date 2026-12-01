@@ -150,5 +150,6 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <br />
 
 - <a href="https://github.com/lucasteixeira31"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-icons/github-link-dark.svg" /><img src="assets/contact-icons/github-link.svg" width="78" height="20" alt="GitHub" /></picture></a>
+- <a href="https://www.linkedin.com/in/lucasjunioqt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-icons/linkedin-link-dark.svg" /><img src="assets/contact-icons/linkedin-link.svg" width="91" height="20" alt="LinkedIn" /></picture></a>
 
 </details>
