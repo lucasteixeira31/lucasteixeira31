@@ -59,7 +59,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><img src="assets/credential-icons/redhat.svg" width="18" height="18" alt="" /> &nbsp;<strong>Red Hat</strong> <sub>· 1</sub></summary>
 <ul>
-<li>Red Hat System Administration I (RH124)</li>
+<li><a href="https://www.credly.com/badges/be8bdb1b-3547-41d3-927b-b253173153bf/linked_in_profile">Red Hat System Administration I (RH124 - RHA) - Ver. 9.3</a></li>
 </ul>
 </details>
 </li>
