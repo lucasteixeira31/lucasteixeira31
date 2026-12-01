@@ -16,8 +16,24 @@ jobs:
         run: python3 -m pip install Pillow==12.3.0
       - name: Fetch and verify original
         run: |
-          curl --fail --silent --show-error --location --max-time 60 -o /tmp/original.png https://developer-os-camo-test-20261201.vercel.app/animation.png
-          echo '0558c908274cc7556a8baf6d57db0c886b3bb206f8de45b9bf0e1c72c62f2048  /tmp/original.png' | sha256sum -c -
+          expected='0558c908274cc7556a8baf6d57db0c886b3bb206f8de45b9bf0e1c72c62f2048'
+          verified=0
+          for url in \
+            'https://developer-mcsghhgmi-lucas-projects-299b7d73.vercel.app/animation.png' \
+            'https://developer-os-camo-test-20261201.vercel.app/animation.png?source=original-0558c908' \
+            'https://developer-os-camo-test-20261201.vercel.app/animation.png'; do
+            echo "Checking $url"
+            if curl --fail --silent --show-error --location --max-time 45 -H 'Accept: image/png' -H 'Accept-Encoding: identity' -H 'Cache-Control: no-cache' -D /tmp/source.headers -o /tmp/original.png "$url"; then
+              file /tmp/original.png
+              wc -c /tmp/original.png
+              grep -iE '^(content-type|content-length|content-encoding|x-developer-os-mode|x-vercel-cache):' /tmp/source.headers || true
+              actual=$(sha256sum /tmp/original.png | cut -d' ' -f1)
+              echo "SHA256: $actual"
+              if [ "$actual" = "$expected" ]; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$expected  /tmp/original.png" | sha256sum -c -
       - name: Crop and validate every frame
         run: |
           python3 -u - <<'PY'
@@ -53,11 +69,16 @@ jobs:
           assert out.stat().st_size < 100_000_000
           print('VERIFIED',out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest(),flush=True)
           Path('webp-crop-test.md').write_text('<img src="assets/developer-os-cropped-lossless.webp" alt="Developer OS cropped lossless" width="896" />\n\n# Developer OS — Lossless crop test\n\n990 frames. 79 px top crop. Static experimental counter.\n')
+          readme=Path('README.md')
+          original=readme.read_text()
+          marker='<img src="assets/developer-os-cropped-lossless.webp" alt="Developer OS cropped lossless" width="896" />'
+          if not original.startswith(marker):
+              readme.write_text(marker+'\n\n'+original)
           PY
       - name: Publish to experimental branch only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/developer-os-cropped-lossless.webp webp-crop-test.md
+          git add assets/developer-os-cropped-lossless.webp webp-crop-test.md README.md
           git commit -m 'test: publish verified cropped lossless animation directly on GitHub'
           git push origin HEAD:refs/heads/test/developer-os-camo-20261201
