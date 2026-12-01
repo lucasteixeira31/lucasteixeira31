@@ -1,3 +1,5 @@
+<img src="assets/developer-os-cropped-lossless.webp" alt="Developer OS — animação experimental" width="896" height="181" />
+
 # Lucas Junio
 
 Estudante de Ciência da Computação na PUC, com foco em desenvolvimento geral de sistemas e segurança da informação.
