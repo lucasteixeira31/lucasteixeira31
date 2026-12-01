@@ -65,7 +65,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 </li>
 <li>
 <details>
-<summary><img src="assets/credential-icons/anthropic.svg" width="18" height="18" alt="" /> &nbsp;<strong>Anthropic</strong> <sub>· 18</sub></summary>
+<summary><img src="assets/credential-icons/anthropic.svg" width="18" height="18" alt="" /> &nbsp;<strong>Claude Academy — Anthropic</strong> <sub>· 18</sub></summary>
 <br />
 <strong>AI development &amp; integrations</strong>
 <ul>
