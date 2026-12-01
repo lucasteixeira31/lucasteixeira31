@@ -47,50 +47,50 @@ Development was AI-assisted. I defined the requirements and validated the origin
 
 Training and course credentials grouped by issuer and topic.
 
-<details>
-<summary><strong>Cisco / Cisco Networking Academy</strong> · 2</summary>
-
-- Networking Basics
-- Introduction to Cybersecurity
-
-</details>
-
-<details>
-<summary><strong>Red Hat</strong> · 1</summary>
-
-- Red Hat System Administration I (RH124)
-
-</details>
-
-<details>
-<summary><strong>Anthropic — AI development and integrations</strong> · 11</summary>
-
-- Claude Code in Action
-- Claude Code 101
-- Claude 101
-- Building with the Claude API
-- Introduction to Model Context Protocol
-- Model Context Protocol: Advanced Topics
-- Introduction to Subagents
-- Introduction to Agent Skills
-- Introduction to Claude Cowork
-- Claude with Google Cloud's Vertex AI
-- Claude in Amazon Bedrock
-
-</details>
-
-<details>
-<summary><strong>Anthropic — AI fluency</strong> · 7</summary>
-
-- Teaching the AI Fluency Framework
-- AI Fluency: Framework & Foundations
-- AI Fluency for Students
-- AI Fluency for Small Businesses
-- AI Fluency for Nonprofits
-- AI Fluency for Educators
-- AI Capabilities and Limitations
-
-</details>
+> <details>
+> <summary><strong>Cisco / Cisco Networking Academy</strong> · 2</summary>
+>
+> - Networking Basics
+> - Introduction to Cybersecurity
+>
+> </details>
+>
+> <details>
+> <summary><strong>Red Hat</strong> · 1</summary>
+>
+> - Red Hat System Administration I (RH124)
+>
+> </details>
+>
+> <details>
+> <summary><strong>Anthropic — AI development and integrations</strong> · 11</summary>
+>
+> - Claude Code in Action
+> - Claude Code 101
+> - Claude 101
+> - Building with the Claude API
+> - Introduction to Model Context Protocol
+> - Model Context Protocol: Advanced Topics
+> - Introduction to Subagents
+> - Introduction to Agent Skills
+> - Introduction to Claude Cowork
+> - Claude with Google Cloud's Vertex AI
+> - Claude in Amazon Bedrock
+>
+> </details>
+>
+> <details>
+> <summary><strong>Anthropic — AI fluency</strong> · 7</summary>
+>
+> - Teaching the AI Fluency Framework
+> - AI Fluency: Framework & Foundations
+> - AI Fluency for Students
+> - AI Fluency for Small Businesses
+> - AI Fluency for Nonprofits
+> - AI Fluency for Educators
+> - AI Capabilities and Limitations
+>
+> </details>
 
 </details>
 
