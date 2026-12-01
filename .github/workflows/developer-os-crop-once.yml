@@ -1,0 +1,63 @@
+name: Developer OS isolated crop publication
+on:
+  push:
+    branches: ['test/developer-os-camo-20261201']
+    paths: ['.github/workflows/developer-os-crop-once.yml']
+permissions:
+  contents: write
+jobs:
+  crop:
+    if: github.ref == 'refs/heads/test/developer-os-camo-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install image library
+        run: python3 -m pip install Pillow==12.3.0
+      - name: Fetch and verify original
+        run: |
+          curl --fail --silent --show-error --location --max-time 60 -o /tmp/original.png https://developer-os-camo-test-20261201.vercel.app/animation.png
+          echo '0558c908274cc7556a8baf6d57db0c886b3bb206f8de45b9bf0e1c72c62f2048  /tmp/original.png' | sha256sum -c -
+      - name: Crop and validate every frame
+        run: |
+          python3 -u - <<'PY'
+          from PIL import Image, ImageChops
+          from pathlib import Path
+          import hashlib
+          frames=[]; durations=[]
+          with Image.open('/tmp/original.png') as a:
+              assert a.size == (896,260) and a.n_frames == 990 and a.info['loop']==1
+              for i in range(a.n_frames):
+                  a.seek(i)
+                  f=a.convert('RGBA')
+                  assert not f.getchannel('A').crop((0,0,896,79)).getbbox()
+                  frames.append(f.crop((0,79,896,260)))
+                  durations.append(round(a.info['duration']))
+                  if i%200==0: print('Decoded',i,flush=True)
+          assert sum(durations)==34755
+          out=Path('assets/developer-os-cropped-lossless.webp')
+          out.parent.mkdir(exist_ok=True)
+          print('Encoding lossless WebP',flush=True)
+          frames[0].save(out,format='WEBP',save_all=True,append_images=frames[1:],duration=durations,loop=1,lossless=True,quality=100,method=2,exact=True)
+          print('Verifying',out.stat().st_size,flush=True)
+          with Image.open(out) as a:
+              assert a.size==(896,181) and a.n_frames==990 and a.info['loop']==1
+              for i,f in enumerate(frames):
+                  a.seek(i); a.load()
+                  actual=a.convert('RGBA')
+                  assert actual.getchannel('A').tobytes()==f.getchannel('A').tobytes(),i
+                  mask=f.getchannel('A').point(lambda v:255 if v else 0)
+                  diff=ImageChops.difference(f.convert('RGB'),actual.convert('RGB'))
+                  assert not ImageChops.multiply(diff,Image.merge('RGB',(mask,mask,mask))).getbbox(),i
+                  assert a.info['duration']==durations[i],i
+          assert out.stat().st_size < 100_000_000
+          print('VERIFIED',out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest(),flush=True)
+          Path('webp-crop-test.md').write_text('<img src="assets/developer-os-cropped-lossless.webp" alt="Developer OS cropped lossless" width="896" />\n\n# Developer OS — Lossless crop test\n\n990 frames. 79 px top crop. Static experimental counter.\n')
+          PY
+      - name: Publish to experimental branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/developer-os-cropped-lossless.webp webp-crop-test.md
+          git commit -m 'test: publish verified cropped lossless animation directly on GitHub'
+          git push origin HEAD:refs/heads/test/developer-os-camo-20261201
