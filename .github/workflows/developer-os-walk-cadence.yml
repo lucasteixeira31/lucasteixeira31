@@ -1,0 +1,117 @@
+name: Developer OS — smooth initial walk
+on:
+  push:
+    branches: ['test/developer-os-camo-20261201']
+    paths: ['.github/workflows/developer-os-walk-cadence.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/test/developer-os-camo-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install renderer
+        run: |
+          python3 -m pip install Pillow==12.3.0 playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Render only initial movement at regular cadence
+        run: |
+          python3 -u - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import hashlib,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          root=Path('experiments')
+          source=root/'developer-os-refined-v2.webp'
+          old=json.loads((root/'developer-os-refined-v2-validation.json').read_text())
+          assert hashlib.sha256(source.read_bytes()).hexdigest()==old['sha256']
+          cutoff=round(old['geometry']['pickup']['a']*1000)
+          assert cutoff==6315 and old['counter_height_px']==40
+          def digest(f):
+              mask=f.getchannel('A').point(lambda a:255 if a else 0)
+              rgb=Image.composite(f.convert('RGB'),Image.new('RGB',f.size),mask)
+              return hashlib.sha256(rgb.tobytes()+f.getchannel('A').tobytes()).hexdigest()
+          suffix=[]; suffix_times=[]; original_prefix=[]; cursor=0
+          with Image.open(source) as im:
+              assert im.size==(896,181) and im.info['loop']==0
+              for i in range(im.n_frames):
+                  im.seek(i); im.load()
+                  d=int(im.info['duration'])
+                  end=cursor+d
+                  if cursor<cutoff: original_prefix.append(min(end,cutoff)-cursor)
+                  if end>cutoff:
+                      suffix.append(im.convert('RGBA'))
+                      suffix_times.append(end-max(cursor,cutoff))
+                  cursor=end
+          assert cursor==34755 and sum(suffix_times)==34755-cutoff
+          hold=original_prefix[0]
+          assert 300<=hold<=1000
+          n=round((cutoff-hold)*30/1000)
+          points=[0]+[hold+round(i*(cutoff-hold)/n) for i in range(n+1)]
+          prefix_times=[b-a for a,b in zip(points,points[1:])]
+          assert sum(prefix_times)==cutoff and all(33<=d<=34 for d in prefix_times[1:])
+          frames=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage'])
+              page=browser.new_page(viewport={'width':1120,'height':1000},device_scale_factor=1)
+              errors=[]
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto((root/'developer-os-refined-v2-editor.html').resolve().as_uri(),wait_until='load',timeout=120000)
+              page.wait_for_function('typeof window.captureName==="function"')
+              page.evaluate('window.captureSeek(0)')
+              page.add_style_tag(content='#stage{width:896px!important;height:260px!important;border:0!important;background:transparent!important;aspect-ratio:auto!important}html,body{background:transparent!important}#floor,#wall{display:none!important}')
+              counter=page.evaluate('window.captureCounter()')
+              assert counter['height']==40
+              stage=page.locator('#stage')
+              for i,t in enumerate(points[:-1]):
+                  page.evaluate("""async t=>{window.captureSeek(t);await Promise.all(['a1','a2','a3','lamp','counterDark','counterLit'].map(id=>{let e=document.getElementById(id);return e&&e.getAttribute('src')?e.decode().catch(()=>{}):Promise.resolve()}));renderLighting();}""",t/1000)
+                  f=Image.open(BytesIO(stage.screenshot(omit_background=True,animations='disabled',timeout=30000))).convert('RGBA')
+                  assert f.size==(896,260) and not f.getchannel('A').crop((0,0,896,79)).getbbox()
+                  frames.append(f.crop((0,79,896,260)))
+                  if i%50==0: print('Initial frame',i,t,flush=True)
+              assert not errors,errors
+              browser.close()
+          def canonicalize(fs,ds):
+              result=[]; hs=[]; ts=[]
+              for f,d in zip(fs,ds):
+                  h=digest(f)
+                  if hs and hs[-1]==h: ts[-1]+=d
+                  else: result.append(f);hs.append(h);ts.append(d)
+              return result,hs,ts
+          combined,hashes,times=canonicalize(frames+suffix,prefix_times+suffix_times)
+          out=root/'developer-os-refined-v3.webp'
+          combined[0].save(out,format='WEBP',save_all=True,append_images=combined[1:],duration=times,loop=0,lossless=True,quality=100,method=2,exact=True)
+          actual=[]; actual_times=[]; tail=[]; tail_times=[]; cursor=0
+          with Image.open(out) as im:
+              assert im.size==(896,181) and im.info['loop']==0
+              for i in range(im.n_frames):
+                  im.seek(i);im.load()
+                  f=im.convert('RGBA');d=int(im.info['duration'])
+                  actual.append(f);actual_times.append(d)
+                  end=cursor+d
+                  if end>cutoff:
+                      tail.append(f);tail_times.append(end-max(cursor,cutoff))
+                  cursor=end
+          assert cursor==34755
+          assert canonicalize(actual,actual_times)[1:]==(hashes,times)
+          assert canonicalize(tail,tail_times)[1:]==canonicalize(suffix,suffix_times)[1:]
+          assert len(set(hashes))>100 and out.stat().st_size<100_000_000
+          report=dict(old)
+          report.update({'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'bytes':out.stat().st_size,'encoded_frames':len(actual),'source_samples':len(frames)+len(suffix),'initial_walk':{'cutoff_ms':cutoff,'initial_hold_ms':hold,'original_samples':len(original_prefix),'new_samples':len(frames),'target_fps':30,'active_frame_duration_ms':[min(prefix_times[1:]),max(prefix_times[1:])],'old_min_duration_ms':min(original_prefix[1:]),'duration_unchanged':True,'suffix_pixels_and_timing_identical':True},'visual_approval':'v2 approved; initial cadence pending'})
+          (root/'developer-os-refined-v3-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+          readme=Path('README.md')
+          original=readme.read_text()
+          assert original.count('experiments/developer-os-refined-v2.webp')==1
+          readme.write_text(original.replace('experiments/developer-os-refined-v2.webp','experiments/developer-os-refined-v3.webp',1))
+          print('VERIFIED',json.dumps(report),flush=True)
+          PY
+      - name: Publish experimental README only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md experiments/developer-os-refined-v3.webp experiments/developer-os-refined-v3-validation.json
+          git commit -m 'test: smooth initial walk at 30fps and preserve approved suffix'
+          git push origin HEAD:refs/heads/test/developer-os-camo-20261201
