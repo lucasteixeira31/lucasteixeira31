@@ -45,52 +45,55 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>🏅 &nbsp; Certifications &amp; course credentials</strong></summary>
 
-Training and course credentials grouped by issuer and topic.
-
-> <details>
-> <summary><strong>Cisco / Cisco Networking Academy</strong> · 2</summary>
->
-> - Networking Basics
-> - Introduction to Cybersecurity
->
-> </details>
->
-> <details>
-> <summary><strong>Red Hat</strong> · 1</summary>
->
-> - Red Hat System Administration I (RH124)
->
-> </details>
->
-> <details>
-> <summary><strong>Anthropic — AI development and integrations</strong> · 11</summary>
->
-> - Claude Code in Action
-> - Claude Code 101
-> - Claude 101
-> - Building with the Claude API
-> - Introduction to Model Context Protocol
-> - Model Context Protocol: Advanced Topics
-> - Introduction to Subagents
-> - Introduction to Agent Skills
-> - Introduction to Claude Cowork
-> - Claude with Google Cloud's Vertex AI
-> - Claude in Amazon Bedrock
->
-> </details>
->
-> <details>
-> <summary><strong>Anthropic — AI fluency</strong> · 7</summary>
->
-> - Teaching the AI Fluency Framework
-> - AI Fluency: Framework & Foundations
-> - AI Fluency for Students
-> - AI Fluency for Small Businesses
-> - AI Fluency for Nonprofits
-> - AI Fluency for Educators
-> - AI Capabilities and Limitations
->
-> </details>
+<ul>
+<li>
+<details>
+<summary><strong>Cisco Networking Academy</strong> <sub>· 2</sub></summary>
+<ul>
+<li>Networking Basics</li>
+<li>Introduction to Cybersecurity</li>
+</ul>
+</details>
+</li>
+<li>
+<details>
+<summary><strong>Red Hat</strong> <sub>· 1</sub></summary>
+<ul>
+<li>Red Hat System Administration I (RH124)</li>
+</ul>
+</details>
+</li>
+<li>
+<details>
+<summary><strong>Anthropic</strong> <sub>· 18</sub></summary>
+<br />
+<strong>AI development &amp; integrations</strong>
+<ul>
+<li>Claude Code in Action</li>
+<li>Claude Code 101</li>
+<li>Claude 101</li>
+<li>Building with the Claude API</li>
+<li>Introduction to Model Context Protocol</li>
+<li>Model Context Protocol: Advanced Topics</li>
+<li>Introduction to Subagents</li>
+<li>Introduction to Agent Skills</li>
+<li>Introduction to Claude Cowork</li>
+<li>Claude with Google Cloud's Vertex AI</li>
+<li>Claude in Amazon Bedrock</li>
+</ul>
+<strong>AI fluency</strong>
+<ul>
+<li>Teaching the AI Fluency Framework</li>
+<li>AI Fluency: Framework &amp; Foundations</li>
+<li>AI Fluency for Students</li>
+<li>AI Fluency for Small Businesses</li>
+<li>AI Fluency for Nonprofits</li>
+<li>AI Fluency for Educators</li>
+<li>AI Capabilities and Limitations</li>
+</ul>
+</details>
+</li>
+</ul>
 
 </details>
 
