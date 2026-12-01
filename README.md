@@ -46,17 +46,11 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>🛠️ &nbsp; In development</strong></summary>
 
-<ul>
-<li>
-
 | Project | Objective |
 | --- | --- |
 | Administrative system | Data organization, record management, and information control |
 | REST API | Routes, databases, authentication, and frontend/backend integration |
 | Personal portfolio | Showcase projects and professional journey |
-
-</li>
-</ul>
 
 </details>
 
@@ -118,9 +112,6 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>⚙️ &nbsp; Technologies and tools</strong></summary>
 
-<ul>
-<li>
-
 | Area | Technologies |
 | --- | --- |
 | Programming languages | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="34" height="34" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" title="Python" width="34" height="34" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="C++" title="C++" width="34" height="34" /> |
@@ -129,9 +120,6 @@ Development was AI-assisted. I defined the requirements and validated the origin
 | Operating systems & infrastructure | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="Linux" title="Linux" width="34" height="34" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bash/bash-original.svg" alt="Bash" title="Bash" width="34" height="34" /> &nbsp; <img src="assets/technology-icons/x11.svg" alt="X11" title="X11" width="34" height="34" /> &nbsp; <img src="assets/technology-icons/xkb.svg" alt="XKB" title="XKB" width="34" height="34" /> &nbsp; <img src="assets/technology-icons/openssh.svg" alt="OpenSSH" title="OpenSSH" width="34" height="34" /> |
 | Development tools | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" title="Git" width="34" height="34" /> &nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="assets/technology-icons/github-light.svg" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="34" height="34" /></picture> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="VS Code" title="VS Code" width="34" height="34" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/npm/npm-original-wordmark.svg" alt="npm" title="npm" width="49" height="34" /> |
 | Automation & CI/CD | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt="GitHub Actions" title="GitHub Actions" width="34" height="34" /> |
-
-</li>
-</ul>
 
 </details>
 
