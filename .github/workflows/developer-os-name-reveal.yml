@@ -1,0 +1,174 @@
+name: Developer OS — name reveal preview
+on:
+  push:
+    branches: ['test/developer-os-camo-20261201']
+    paths: ['.github/workflows/developer-os-name-reveal.yml']
+permissions:
+  contents: write
+jobs:
+  compose:
+    if: github.ref == 'refs/heads/test/developer-os-camo-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install compositor
+        run: python3 -m pip install Pillow==12.3.0 numpy
+      - name: Compose the original sprites over the progressively revealed name
+        run: |
+          test "$(git hash-object assets/developer-os-cropped-lossless.webp)" = 1e6658230697671e77f40d2a6f660019b701cb0e
+          python3 -u - <<'PY'
+          import hashlib, json, math, statistics
+          from pathlib import Path
+          from collections import Counter
+          import numpy as np
+          from PIL import Image, ImageDraw, ImageFont, ImageChops
+          source=Path('assets/developer-os-cropped-lossless.webp')
+          target=Path('assets/developer-os-name-reveal.webp')
+          def locate(im):
+              a=np.asarray(im).astype(np.int16)
+              r,g,b,alpha=np.moveaxis(a,-1,0)
+              blue=(alpha>=245)&(b>=100)&(g>=45)&(b>=g+15)&(g>=r+30)
+              rows=[]
+              for y,line in enumerate(blue):
+                  changes=np.flatnonzero(np.diff(np.r_[False,line,False].astype(np.int8)))
+                  if len(changes):
+                      starts,ends=changes[::2],changes[1::2]
+                      k=int(np.argmax(ends-starts))
+                      if ends[k]-starts[k]>=40:
+                          rows.append((y,int(starts[k]),int(ends[k])))
+              if len(rows)<14: return None
+              # The solid badge has wide blue strips above/below its white digits.
+              widths=[r-l for y,l,r in rows]
+              widest=max(widths)
+              good=[(y,l,r) for y,l,r in rows if r-l>=max(40,widest-5)]
+              if len(good)<6: return None
+              left=int(statistics.median([l for y,l,r in good]))
+              right=int(statistics.median([r for y,l,r in good]))
+              near=[(y,l,r) for y,l,r in rows if abs(l-left)<=4 or abs(r-right)<=4]
+              if len(near)<14: return None
+              top=min(y for y,l,r in near); bottom=max(y for y,l,r in near)+1
+              if not 40<=right-left<=150 or not 25<=bottom-top<=100: return None
+              return (left,right,top,bottom)
+          def visible_digest(im):
+              a=np.array(im)
+              a[a[:,:,3]==0,:3]=0
+              return hashlib.sha256(a.tobytes()).hexdigest()
+          tracks=[]; durations=[]
+          with Image.open(source) as src:
+              assert src.size==(896,181) and src.n_frames==990,(src.size,src.n_frames)
+              loop=src.info.get('loop',1)
+              for i in range(src.n_frames):
+                  src.seek(i); src.load()
+                  tracks.append(locate(src.convert('RGBA')))
+                  durations.append(int(src.info['duration']))
+              assert sum(durations)==34755, sum(durations)
+          print('Frames/duration/loop',len(tracks),sum(durations),loop)
+          present=[i for i,p in enumerate(tracks) if p is not None]
+          assert len(present)>30,'Badge not reliably detected'
+          final_values=[p for p in tracks[-30:] if p is not None]
+          assert len(final_values)>=20,'Final badge position unavailable'
+          final=tuple(int(statistics.median([p[k] for p in final_values])) for k in range(4))
+          end=final[0]
+          # Find last stable pre-push position, then follow only its rightward excursion.
+          candidates=[]
+          for i in present:
+              if i+7>=len(tracks) or tracks[i][0]>end-25: continue
+              block=tracks[i:i+8]
+              if all(p is not None and abs(p[0]-tracks[i][0])<=2 for p in block):
+                  candidates.append(i)
+          assert candidates,'No stable starting badge position'
+          # Use the last stable position before the final sustained movement, but
+          # avoid selecting a brief pause near the end of the push.
+          minpos=min(tracks[i][0] for i in candidates)
+          baseline_candidates=[i for i in candidates if tracks[i][0]<=minpos+max(8,(end-minpos)//6)]
+          start_i=baseline_candidates[-1]
+          start=tracks[start_i][0]
+          assert end-start>=35,(start,end)
+          print('Badge start/final:',start_i,start,final,'Detected',len(present))
+          print('Sample tracking:',[(i,tracks[i]) for i in range(0,len(tracks),30)])
+          # Fixed name position in the final empty space; glyphs are behind the
+          # original RGBA foreground (all opaque character pixels stay intact).
+          blue_w=final[1]-final[0]
+          card_left=final[0]-round(blue_w*1.55)
+          x=32
+          max_width=card_left-x-55
+          assert max_width>=140,(card_left,max_width)
+          height=final[3]-final[2]
+          fontpath='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          assert Path(fontpath).exists(),fontpath
+          size=min(44,round(height*.80))
+          while size>=16:
+              font=ImageFont.truetype(fontpath,size)
+              bbox=font.getbbox('Lucas Teixeira',stroke_width=1)
+              if bbox[2]-bbox[0]<=max_width: break
+              size-=1
+          assert size>=16
+          w=bbox[2]-bbox[0]; h=bbox[3]-bbox[1]
+          y=round((final[2]+final[3]-h)/2)
+          assert 0<=y and y+h<=181,(x,y,w,h)
+          lettering=Image.new('RGBA',(w,h))
+          ImageDraw.Draw(lettering).text((-bbox[0],-bbox[1]),'Lucas Teixeira',font=font,fill=(220,225,233,255),stroke_width=1,stroke_fill=(40,47,57,240))
+          print('Text bounding box',x,y,w,h,'font',size)
+          frames=[]; hashes=[]; widths=[]; last=0; changed=0
+          with Image.open(source) as src:
+              for i,p in enumerate(tracks):
+                  src.seek(i); src.load()
+                  original=src.convert('RGBA')
+                  if i>start_i and p is not None:
+                      last=max(last,min(w,round(w*(p[0]-start)/(end-start))))
+                  widths.append(last)
+                  if last:
+                      # The clipping edge follows the counter's progress, not a timer.
+                      background=Image.new('RGBA',src.size)
+                      background.paste(lettering.crop((0,0,last,h)),(x,y))
+                      composed=Image.alpha_composite(background,original)
+                      old=np.asarray(original); new=np.asarray(composed)
+                      assert np.array_equal(old[old[:,:,3]==255],new[old[:,:,3]==255]),i
+                      diff=np.any(old!=new,axis=2)
+                      # Fully transparent RGB is immaterial; outside text no visible changes.
+                      diff &= (old[:,:,3]>0)|(new[:,:,3]>0)
+                      outside=diff.copy(); outside[y:y+h,x:x+last]=False
+                      assert not outside.any(),i
+                      changed+=int(diff.any())
+                  else:
+                      composed=original
+                  hashes.append(visible_digest(composed))
+                  frames.append(composed)
+                  if i%200==0: print('Composed',i,'reveal',last)
+          assert widths[0]==0 and widths[-1]==w and changed>10,(widths[0],widths[-1],w,changed)
+          assert len(set(widths))>=10,'Reveal must be progressive'
+          # Preview contact sheet for human visual review (not used in animation).
+          preview_indices=[start_i,next(i for i,v in enumerate(widths) if v>=w/2),next(i for i,v in enumerate(widths) if v==w),len(frames)-1]
+          sheet=Image.new('RGB',(896,181*4+24*4),(13,17,23))
+          draw=ImageDraw.Draw(sheet)
+          for k,i in enumerate(preview_indices):
+              yy=k*205
+              draw.text((12,yy+3),f'Frame {i} | {widths[i]}/{w} px revealed',fill='white')
+              sheet.paste(frames[i],(0,yy+24),frames[i])
+          sheet.save('assets/developer-os-name-preview.png')
+          print('Encoding')
+          frames[0].save(target,format='WEBP',save_all=True,append_images=frames[1:],duration=durations,loop=loop,lossless=True,quality=100,method=2,exact=True)
+          del frames
+          with Image.open(target) as out:
+              assert out.size==(896,181) and out.n_frames==990 and out.info['loop']==loop,(out.size,out.n_frames,out.info)
+              for i in range(out.n_frames):
+                  out.seek(i); out.load()
+                  assert out.info['duration']==durations[i],i
+                  assert visible_digest(out.convert('RGBA'))==hashes[i],i
+          assert target.stat().st_size<100_000_000
+          report={'frames':990,'duration_ms':sum(durations),'size':list((896,181)),'loop':loop,'start_frame':start_i,'full_reveal_frame':preview_indices[2],'text_box':[x,y,w,h],'changed_frames':changed,'reveal_steps':len(set(widths)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'bytes':target.stat().st_size,'source_blob':'1e6658230697671e77f40d2a6f660019b701cb0e'}
+          Path('assets/developer-os-name-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('VERIFIED',json.dumps(report))
+          readme=Path('README.md')
+          old=readme.read_text()
+          assert old.count('assets/developer-os-cropped-lossless.webp')==1
+          readme.write_text(old.replace('assets/developer-os-cropped-lossless.webp','assets/developer-os-name-reveal.webp',1))
+          PY
+      - name: Publish verified experiment
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md assets/developer-os-name-reveal.webp assets/developer-os-name-preview.png assets/developer-os-name-validation.json
+          git commit -m 'test: reveal Lucas Teixeira behind original Developer OS sprites'
+          git push origin HEAD:refs/heads/test/developer-os-camo-20261201
