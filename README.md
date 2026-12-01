@@ -3,23 +3,23 @@
 <details>
 <summary><strong>👨‍💻 &nbsp; About me</strong></summary>
 
-<dl>
-<dd>
+<ul>
+<li>
 
 Computer Science student at PUC Minas, focused on systems development and information security.
 
 Development, creativity, and technology guide the growth of my portfolio. My interests include backend development, APIs, databases, web applications, and automation.
 
-</dd>
-</dl>
+</li>
+</ul>
 
 </details>
 
 <details>
 <summary><strong>🚀 &nbsp; Published projects</strong></summary>
 
-<dl>
-<dd>
+<ul>
+<li>
 
 ### Deskflow SyncFix
 
@@ -38,16 +38,16 @@ An independent open-source project addressing synchronization issues between Lin
 
 Development was AI-assisted. I defined the requirements and validated the original setup on physical hardware.
 
-</dd>
-</dl>
+</li>
+</ul>
 
 </details>
 
 <details>
 <summary><strong>🛠️ &nbsp; In development</strong></summary>
 
-<dl>
-<dd>
+<ul>
+<li>
 
 | Project | Objective |
 | --- | --- |
@@ -55,8 +55,8 @@ Development was AI-assisted. I defined the requirements and validated the origin
 | REST API | Routes, databases, authentication, and frontend/backend integration |
 | Personal portfolio | Showcase projects and professional journey |
 
-</dd>
-</dl>
+</li>
+</ul>
 
 </details>
 
@@ -118,8 +118,8 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>⚙️ &nbsp; Technologies and tools</strong></summary>
 
-<dl>
-<dd>
+<ul>
+<li>
 
 | Area | Technologies |
 | --- | --- |
@@ -130,35 +130,29 @@ Development was AI-assisted. I defined the requirements and validated the origin
 | Development tools | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" title="Git" width="34" height="34" /> &nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="assets/technology-icons/github-light.svg" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="34" height="34" /></picture> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="VS Code" title="VS Code" width="34" height="34" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/npm/npm-original-wordmark.svg" alt="npm" title="npm" width="49" height="34" /> |
 | Automation & CI/CD | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt="GitHub Actions" title="GitHub Actions" width="34" height="34" /> |
 
-</dd>
-</dl>
+</li>
+</ul>
 
 </details>
 
 <details>
 <summary><strong>🔀 &nbsp; Open-source history</strong></summary>
 
-<dl>
-<dd>
-
 - [Deskflow SyncFix — commit history](https://github.com/lucasteixeira31/deskflow-syncfix/commits/main/)
 - [Deskflow SyncFix — release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
-
-</dd>
-</dl>
 
 </details>
 
 <details>
 <summary><strong>🧪 &nbsp; Experimental lab</strong></summary>
 
-<dl>
-<dd>
+<ul>
+<li>
 
 **Developer OS** — a portfolio experiment combining pixel-art animation and an interactive portfolio within GitHub.
 
-</dd>
-</dl>
+</li>
+</ul>
 
 </details>
 
