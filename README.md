@@ -69,7 +69,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <br />
 <strong>AI development &amp; integrations</strong>
 <ul>
-<li>Claude Code in Action</li>
+<li><a href="https://verify.skilljar.com/c/vsdz9nyhndji">Claude Code in Action</a></li>
 <li>Claude Code 101</li>
 <li>Claude 101</li>
 <li>Building with the Claude API</li>
