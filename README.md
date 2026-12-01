@@ -22,8 +22,6 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 | Project | Visibility | Status |
 | --- | --- | --- |
 | Private projects (9) | Private | Recently active |
-
-<sub>Automatically updated · Recent activity is not confirmation of active development. Private projects are grouped unless explicitly authorized.</sub>
 <!-- END AUTO PROJECTS -->
 
 </details>
