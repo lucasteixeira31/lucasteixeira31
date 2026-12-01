@@ -1,4 +1,4 @@
-![Developer OS complete WebP](https://developer-os-webp-test-20261201.vercel.app/animation.webp?v=q90-review2)
+![Developer OS complete WebP](https://developer-os-webp-test-20261201.vercel.app/animation.webp?v=q90-static3)
 
 # Developer OS — WebP quality 90
 
