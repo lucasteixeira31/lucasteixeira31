@@ -1,0 +1,103 @@
+name: Developer OS — approved full centered scene
+on:
+  push:
+    branches: ['test/developer-os-camo-20261201']
+    paths: ['.github/workflows/developer-os-centered-full.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/test/developer-os-camo-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore unchanged source and verify 270 assets
+        run: python3 experiments/build-centered-platform.py
+      - name: Install renderer
+        run: |
+          python3 -m pip install Pillow==12.3.0 playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Render complete scene and validate output
+        run: |
+          python3 -u - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import json, hashlib
+          from PIL import Image, ImageChops
+          from playwright.sync_api import sync_playwright
+          root=Path('experiments')
+          original=Path('assets/developer-os-cropped-lossless.webp')
+          assert original.exists()
+          durations=[]
+          with Image.open(original) as src:
+              assert src.n_frames==990 and src.size==(896,181)
+              loop=src.info['loop']
+              for i in range(src.n_frames):
+                  src.seek(i);src.load()
+                  durations.append(int(src.info['duration']))
+          assert sum(durations)==34755
+          frames=[]; errors=[]; elapsed=0
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage'])
+              page=browser.new_page(viewport={'width':1120,'height':1000},device_scale_factor=1)
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto((root/'developer-os-platform-centered-editor.html').resolve().as_uri(),wait_until='load',timeout=120000)
+              page.wait_for_function('typeof window.captureGeometry==="function"')
+              page.evaluate('window.captureSeek(0)')
+              page.add_style_tag(content='#stage{width:896px!important;height:260px!important;border:0!important;background:transparent!important;aspect-ratio:auto!important}html,body{background:transparent!important}#floor,#wall{display:none!important}')
+              geom=page.evaluate('window.captureGeometry()')
+              timing=page.evaluate('window.captureState()')
+              assert geom['push']['edge']==444 and geom['push']['edge']+geom['push']['dist']==660
+              assert abs(geom['installedAnchor'][0]-448)<=2
+              assert abs(timing['end']*1000-sum(durations))<1
+              stage=page.locator('#stage')
+              for i,d in enumerate(durations):
+                  page.evaluate("""async t=>{window.captureSeek(t);await Promise.all(['a1','a2','a3','lamp','counterDark','counterLit'].map(id=>{let e=document.getElementById(id);return e&&e.getAttribute('src')?e.decode().catch(()=>{}):Promise.resolve()}));renderLighting();}""",elapsed/1000)
+                  im=Image.open(BytesIO(stage.screenshot(omit_background=True,animations='disabled',timeout=30000))).convert('RGBA')
+                  assert im.size==(896,260)
+                  frames.append(im)
+                  elapsed+=d
+                  if i%100==0: print('Rendered',i,'of',len(durations),flush=True)
+              assert not errors,errors
+              browser.close()
+          bounds=[f.getchannel('A').getbbox() for f in frames]
+          top=min(79,min(b[1] for b in bounds if b))
+          frames=[f.crop((0,top,896,260)) for f in frames]
+          def digest(f):
+              # Ignore RGB values in fully transparent pixels.
+              mask=f.getchannel('A').point(lambda a:255 if a else 0)
+              rgb=Image.composite(f.convert('RGB'),Image.new('RGB',f.size),mask)
+              return hashlib.sha256(rgb.tobytes()+f.getchannel('A').tobytes()).hexdigest()
+          # WebP may merge consecutive identical frames; canonicalize before validating.
+          canonical=[]; hashes=[]; times=[]
+          for f,d in zip(frames,durations):
+              h=digest(f)
+              if hashes and h==hashes[-1]: times[-1]+=d
+              else: canonical.append(f);hashes.append(h);times.append(d)
+          target=root/'developer-os-centered-full.webp'
+          canonical[0].save(target,format='WEBP',save_all=True,append_images=canonical[1:],duration=times,loop=loop,lossless=True,quality=100,method=2,exact=True)
+          with Image.open(target) as out:
+              assert out.size==(896,260-top)
+              assert out.info['loop']==loop
+              got_hashes=[];got_times=[]
+              for i in range(out.n_frames):
+                  out.seek(i);out.load()
+                  h=digest(out.convert('RGBA'));d=out.info['duration']
+                  if got_hashes and got_hashes[-1]==h: got_times[-1]+=d
+                  else: got_hashes.append(h);got_times.append(d)
+              assert got_hashes==hashes and got_times==times
+              encoded_frames=out.n_frames
+          report={'source_samples':len(frames),'encoded_frames':encoded_frames,'duration_ms':sum(times),'size':[896,260-top],'top_crop':top,'loop':loop,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'embedded_assets_preserved':270,'counter':'static render only; live integration not performed','visual_approval':'installation preview approved; full scene pending review','geometry':geom}
+          assert report['bytes']<100_000_000
+          (root/'developer-os-centered-full-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+          (root/'centered-full-test.md').write_text('<img src="developer-os-centered-full.webp" alt="Developer OS — centered full scene" width="896" />\n\nExperimental full render. No production changes.\n')
+          print('VERIFIED',json.dumps(report),flush=True)
+          PY
+      - name: Commit isolated full render
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/developer-os-centered-full.webp experiments/developer-os-centered-full-validation.json experiments/centered-full-test.md
+          git commit -m 'test: full approved centered scene, lossless validated render'
+          git push origin HEAD:refs/heads/test/developer-os-camo-20261201
