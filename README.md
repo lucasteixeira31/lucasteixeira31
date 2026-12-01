@@ -73,11 +73,11 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <li>Claude Code 101</li>
 <li>Claude 101</li>
 <li>Building with the Claude API</li>
-<li>Introduction to Model Context Protocol</li>
-<li>Model Context Protocol: Advanced Topics</li>
-<li>Introduction to Subagents</li>
+<li><a href="https://verify.skilljar.com/c/cfm2v27p8b4d">Introduction to Model Context Protocol</a></li>
+<li><a href="https://verify.skilljar.com/c/ghmxbvq3f5oe">Model Context Protocol: Advanced Topics</a></li>
+<li><a href="https://verify.skilljar.com/c/mtvzkmr9246f">Introduction to subagents</a></li>
 <li>Introduction to Agent Skills</li>
-<li>Introduction to Claude Cowork</li>
+<li><a href="https://verify.skilljar.com/c/y8iodoqyfomm">Introduction to Claude Cowork</a></li>
 <li>Claude with Google Cloud's Vertex AI</li>
 <li>Claude in Amazon Bedrock</li>
 </ul>
