@@ -87,9 +87,9 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <li><a href="https://verify.skilljar.com/c/6s2drrvndg2m">AI Fluency: Framework &amp; Foundations</a></li>
 <li><a href="https://verify.skilljar.com/c/a8eh6eo2ff52">AI Fluency for students</a></li>
 <li><a href="https://verify.skilljar.com/c/g5w3dvwhcedn">AI Fluency for Small Businesses</a></li>
-<li>AI Fluency for Nonprofits</li>
-<li>AI Fluency for Educators</li>
-<li>AI Capabilities and Limitations</li>
+<li><a href="https://verify.skilljar.com/c/8dsfgiyvfkb4">AI Fluency for nonprofits</a></li>
+<li><a href="https://verify.skilljar.com/c/sgtnm4g6amfd">AI Fluency for educators</a></li>
+<li><a href="https://verify.skilljar.com/c/vknxd2dxwcg3">AI Capabilities and Limitations</a></li>
 </ul>
 </details>
 </li>
