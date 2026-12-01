@@ -16,30 +16,12 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 </details>
 
 <details>
-<summary><strong>🚀 &nbsp; Published projects</strong></summary>
+<summary><strong>🎓 &nbsp; Academic projects</strong></summary>
 
-<ul>
-<li>
+<br />
 
-### Deskflow SyncFix
-
-An independent open-source project addressing synchronization issues between Linux computers using Deskflow and X11.
-
-- Bidirectional Caps Lock synchronization.
-- Keyboard shortcut fixes.
-- UTF-8 text and PNG image sharing via SSH.
-- Selective modifier-key recovery.
-- Automated testing in isolated environments and continuous integration.
-- Bilingual documentation.
-
-**Technologies:** C++, Python, Bash, Linux, X11, XKB, OpenSSH, Git, and GitHub Actions.
-
-[Repository](https://github.com/lucasteixeira31/deskflow-syncfix) · [Release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
-
-Development was AI-assisted. I defined the requirements and validated the original setup on physical hardware.
-
-</li>
-</ul>
+- [Algorithms and Data Structures II](https://github.com/lucasteixeira31/Algoritimos-e-Estrutura-de-Dados-II)
+- [Interdisciplinary Project II — Back-End](https://github.com/lucasteixeira31/TrabalhoInterdiciplinar-2026)
 
 </details>
 
@@ -124,20 +106,11 @@ Development was AI-assisted. I defined the requirements and validated the origin
 </details>
 
 <details>
-<summary><strong>🔀 &nbsp; Open-source history</strong></summary>
-
-- [Deskflow SyncFix — commit history](https://github.com/lucasteixeira31/deskflow-syncfix/commits/main/)
-- [Deskflow SyncFix — release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
-
-</details>
-
-<details>
-<summary><strong>🎓 &nbsp; Academic projects</strong></summary>
+<summary><strong>🔀 &nbsp; Open-source contributions</strong></summary>
 
 <br />
 
-- [Algorithms and Data Structures II](https://github.com/lucasteixeira31/Algoritimos-e-Estrutura-de-Dados-II)
-- [Interdisciplinary Project II — Back-End](https://github.com/lucasteixeira31/TrabalhoInterdiciplinar-2026)
+- [Deskflow — X11 clipboard preservation (Discussion #10444)](https://github.com/deskflow/deskflow/discussions/10444) — bug investigation, tested fix proposed, and upstream discussion. Submission pending.
 
 </details>
 
