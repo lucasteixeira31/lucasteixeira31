@@ -1,4 +1,4 @@
-<img src="experiments/developer-os-refined-v3.webp" alt="Developer OS — animação experimental" width="896" height="181" />
+<img src="experiments/developer-os-refined-v3-once.webp" alt="Developer OS — animação experimental" width="896" height="181" />
 
 # Lucas Junio
 
