@@ -48,7 +48,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <ul>
 <li>
 <details>
-<summary><strong>Cisco Networking Academy</strong> <sub>· 2</sub></summary>
+<summary><img src="assets/credential-icons/cisco.svg" width="18" height="18" alt="" /> &nbsp;<strong>Cisco Networking Academy</strong> <sub>· 2</sub></summary>
 <ul>
 <li>Networking Basics</li>
 <li>Introduction to Cybersecurity</li>
@@ -57,7 +57,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 </li>
 <li>
 <details>
-<summary><strong>Red Hat</strong> <sub>· 1</sub></summary>
+<summary><img src="assets/credential-icons/redhat.svg" width="18" height="18" alt="" /> &nbsp;<strong>Red Hat</strong> <sub>· 1</sub></summary>
 <ul>
 <li>Red Hat System Administration I (RH124)</li>
 </ul>
@@ -65,7 +65,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 </li>
 <li>
 <details>
-<summary><strong>Anthropic</strong> <sub>· 18</sub></summary>
+<summary><img src="assets/credential-icons/anthropic.svg" width="18" height="18" alt="" /> &nbsp;<strong>Anthropic</strong> <sub>· 18</sub></summary>
 <br />
 <strong>AI development &amp; integrations</strong>
 <ul>
