@@ -76,10 +76,10 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <li><a href="https://verify.skilljar.com/c/cfm2v27p8b4d">Introduction to Model Context Protocol</a></li>
 <li><a href="https://verify.skilljar.com/c/ghmxbvq3f5oe">Model Context Protocol: Advanced Topics</a></li>
 <li><a href="https://verify.skilljar.com/c/mtvzkmr9246f">Introduction to subagents</a></li>
-<li>Introduction to Agent Skills</li>
+<li><a href="https://verify.skilljar.com/c/d5ro3rg6dxxi">Introduction to agent skills</a></li>
 <li><a href="https://verify.skilljar.com/c/y8iodoqyfomm">Introduction to Claude Cowork</a></li>
-<li>Claude with Google Cloud's Vertex AI</li>
-<li>Claude in Amazon Bedrock</li>
+<li><a href="https://verify.skilljar.com/c/6peqneisuysj">Claude on Google Cloud</a></li>
+<li><a href="https://verify.skilljar.com/c/94bcs47wr6gk">Claude with Amazon Bedrock</a></li>
 </ul>
 <strong>AI fluency</strong>
 <ul>
