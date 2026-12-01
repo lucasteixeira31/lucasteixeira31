@@ -81,6 +81,8 @@ if(process.argv.includes("--test")) {
   }
   const publicRepos=await list("/users/"+owner+"/repos?type=owner&sort=pushed",publicToken);
   const owned=privateEnabled?await list("/user/repos?affiliation=owner&visibility=all&sort=pushed",privateToken):[];
+  if(privateEnabled && !owned.some(r=>r.owner?.login?.toLowerCase()===owner.toLowerCase()))throw Error("Metadata token returned no owned repositories; refusing to publish misleading results");
+  console.log(privateEnabled?"Authenticated repository metadata query succeeded.":"Public-only repository metadata query succeeded.");
   const repos=[...new Map([...publicRepos,...owned].map(r=>[r.id,r])).values()];
   const released=new Set();
   for(const r of repos){
