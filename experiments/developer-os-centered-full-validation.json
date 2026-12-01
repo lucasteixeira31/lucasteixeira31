@@ -1,0 +1,49 @@
+{
+  "source_samples": 990,
+  "encoded_frames": 989,
+  "duration_ms": 34755,
+  "size": [
+    896,
+    181
+  ],
+  "top_crop": 79,
+  "loop": 1,
+  "bytes": 7279168,
+  "sha256": "8a8c3940cf5958a32baa24f242c8bc764e6dabb309fe7722dd09c3ee980eb9c9",
+  "embedded_assets_preserved": 270,
+  "counter": "static render only; live integration not performed",
+  "visual_approval": "installation preview approved; full scene pending review",
+  "geometry": {
+    "width": 896,
+    "shift": 84,
+    "pickup": {
+      "a": 6.314999999999999,
+      "b": 6.714999999999999,
+      "c": 8.514999999999999,
+      "d": 10.315,
+      "x0": 312,
+      "xPick": 328,
+      "xEnd": 410
+    },
+    "push": {
+      "start": 15.895,
+      "stand": 16.715,
+      "begin": 17.835,
+      "edge": 444,
+      "width": 60,
+      "contact": 428.88,
+      "dist": 216,
+      "stop": 22.635,
+      "end": 32.565
+    },
+    "installedAnchor": [
+      449.1,
+      80.63
+    ],
+    "actors": [
+      null,
+      null,
+      null
+    ]
+  }
+}
