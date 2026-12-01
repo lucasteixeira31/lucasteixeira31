@@ -38,7 +38,6 @@ function render(rows,owner,privateEnabled,category){
   const table=["| Project | Visibility | Status |","| --- | --- | --- |",...rows.map(r=>`| ${link(r)} | ${r.visibility} | ${r.status} |`)];
   if(!rows.length)table.push("| No qualifying projects | — | — |");
   if(category==="PROJECTS")table.push("","<sub>Automatically updated · Recent activity is not confirmation of active development."+(!privateEnabled?" Private repositories are not connected.":" Private projects are grouped unless explicitly authorized.")+"</sub>");
-  else table.push("","<sub>Published indicates a public release; Completed requires an explicit topic.</sub>");
   return table.join("\n");
 }
 

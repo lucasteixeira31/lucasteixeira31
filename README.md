@@ -35,8 +35,6 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 | Project | Visibility | Status |
 | --- | --- | --- |
 | [Deskflow SyncFix](https://github.com/lucasteixeira31/deskflow-syncfix) | Public | Published |
-
-<sub>Published indicates a public release; Completed requires an explicit topic.</sub>
 <!-- END AUTO COMPLETED -->
 
 </details>
