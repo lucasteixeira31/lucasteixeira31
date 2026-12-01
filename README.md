@@ -20,8 +20,10 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 
 <br />
 
+<!-- BEGIN AUTO ACADEMIC -->
 - [Algorithms and Data Structures II](https://github.com/lucasteixeira31/Algoritimos-e-Estrutura-de-Dados-II)
 - [Interdisciplinary Project II — Back-End](https://github.com/lucasteixeira31/TrabalhoInterdiciplinar-2026)
+<!-- END AUTO ACADEMIC -->
 
 </details>
 
@@ -35,6 +37,19 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 
 <sub>Automatically updated · Recent activity is an estimate, not a confirmed development status. Private repositories are aggregated unless explicitly authorized.</sub>
 <!-- END AUTO PROJECTS -->
+
+</details>
+
+<details>
+<summary><strong>📦 &nbsp; Completed &amp; published projects</strong></summary>
+
+<!-- BEGIN AUTO COMPLETED -->
+| Project | Visibility | Status |
+| --- | --- | --- |
+| [Deskflow SyncFix](https://github.com/lucasteixeira31/deskflow-syncfix) | Public | Published |
+
+<sub>Published indicates a public release; Completed requires an explicit topic.</sub>
+<!-- END AUTO COMPLETED -->
 
 </details>
 

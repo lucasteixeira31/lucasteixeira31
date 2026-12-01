@@ -1,14 +1,13 @@
-# Automatic development projects
+# Automatic portfolio project categories
 
-The workflow refreshes the README every six hours on the default branch, and on relevant pushes. Only the marked section is replaced.
+Refreshes every six hours on the default branch and on relevant pushes. Updates only the three marked blocks in README.md.
 
-## Rules
+- Academic projects: academic or academic-project topics, or the two existing academic repositories.
+- Completed & published projects: completed topic = Completed; public repositories with a published release = Published (not assumed complete).
+- In development: in-development = In progress, on-hold = On hold; otherwise created or pushed within 90 days = Recently active. An explicit development topic overrides published-release routing.
+- Priority: confidential/portfolio-hidden exclusions, academic, completed, on-hold, in-development, public release, recent activity. Forks, archived repositories and the profile itself are excluded.
+- Private projects are aggregated within each category. Only BOTH in-development and portfolio-public-name explicitly authorize publishing a private name in the In progress category. Never publish private descriptions or links. Git history retains previous disclosures. Use confidential to exclude completely.
+- Without PORTFOLIO_METADATA_TOKEN, only public repositories are queried. The fine-grained PAT needs all owned repositories and Metadata: read only. Keep it in the repository Actions secret. GITHUB_TOKEN commits README changes separately.
+- Scheduled execution requires the workflow on the default branch. No external server.
 
-- Recently created or pushed repositories (90 days) are shown as Recently active, unless excluded. This is not proof of active development.
-- Topics: in-development = explicitly active; on-hold = paused; completed, academic, academic-project, portfolio-hidden, confidential = excluded.
-- Forks, archived repositories, the profile itself, the two existing academic repositories and Deskflow SyncFix are excluded. Public repositories with published releases are excluded unless explicitly in-development.
-- Private repositories are counted by status, not named, by default. Only BOTH in-development and portfolio-public-name explicitly opt a private repository into publishing its name. Never publishes private descriptions or links. Public Git history retains previous disclosures; use the opt-in only with informed consent.
-- Without PORTFOLIO_METADATA_TOKEN, only public repositories are queried. To include private ones, create a fine-grained PAT for your own account with all repositories and only Metadata: read, then save it as a repository Actions secret named PORTFOLIO_METADATA_TOKEN. Do not commit the token. GITHUB_TOKEN is used separately to commit README changes.
-- No extra server, no recurring API subscription. Scheduled execution requires the workflow to be on the default branch.
-
-Run node scripts/update-profile-projects.mjs --test for synthetic privacy and classification checks.
+Test: node scripts/update-profile-projects.mjs --test.

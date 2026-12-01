@@ -1,60 +1,72 @@
 import { readFile, writeFile } from "node:fs/promises";
-function classify(repos, owner, now, released, privateEnabled) {
-  const exclude=new Set([owner.toLowerCase(),"algoritimos-e-estrutura-de-dados-ii","trabalhointerdiciplinar-2026","deskflow-syncfix"]);
-  const rows=[], counts={"In progress":0,"Recently active":0,"On hold":0};
+function classify(repos,owner,now,released,privateEnabled){
+  const academic=new Set(["algoritimos-e-estrutura-de-dados-ii","trabalhointerdiciplinar-2026"]);
+  const out={ACADEMIC:[],PROJECTS:[],COMPLETED:[]};
+  const counts={ACADEMIC:{},PROJECTS:{},COMPLETED:{}};
   for(const r of repos){
-    if(!r||r.owner?.login?.toLowerCase()!==owner.toLowerCase()||typeof r.name!=="string"||!/^[a-zA-Z0-9_.-]+$/.test(r.name)||r.archived||r.disabled||r.fork||typeof r.private!=="boolean"||(!privateEnabled&&r.private))continue;
+    if(!r||r.owner?.login?.toLowerCase()!==owner.toLowerCase()||typeof r.name!=="string"||!/^[a-zA-Z0-9_.-]+$/.test(r.name)||r.name.toLowerCase()===owner.toLowerCase()||r.archived||r.disabled||r.fork||typeof r.private!=="boolean"||(!privateEnabled&&r.private))continue;
     const t=new Set(Array.isArray(r.topics)?r.topics:[]);
-    if(exclude.has(r.name.toLowerCase())||["academic","academic-project","completed","portfolio-hidden","confidential"].some(x=>t.has(x)))continue;
-    let status;
-    if(t.has("on-hold"))status="On hold";
-    else if(t.has("in-development"))status="In progress";
+    if(["portfolio-hidden","confidential"].some(x=>t.has(x)))continue;
+    const n=r.name.toLowerCase();
+    let category,status;
+    if(academic.has(n)||t.has("academic")||t.has("academic-project")){category="ACADEMIC";status="Academic";}
+    else if(t.has("completed")){category="COMPLETED";status="Completed";}
+    else if(t.has("on-hold")){category="PROJECTS";status="On hold";}
+    else if(t.has("in-development")){category="PROJECTS";status="In progress";}
+    else if(!r.private&&released.has(r.name)){category="COMPLETED";status="Published";}
     else {
-      if(released.has(r.name))continue;
       const activity=Math.max(Date.parse(r.created_at)||0,Date.parse(r.pushed_at)||0);
       if(activity<now-90*86400000)continue;
-      status="Recently active";
+      category="PROJECTS";status="Recently active";
     }
-    const name=r.name;
-    if(r.private){
-      if(t.has("portfolio-public-name")&&t.has("in-development"))rows.push({name,visibility:"Private",status});
-      else counts[status]++;
-    }else rows.push({name,visibility:"Public",status});
+    if(r.private&&!(category==="PROJECTS"&&t.has("portfolio-public-name")&&t.has("in-development")&&status==="In progress")){
+      counts[category][status]=(counts[category][status]||0)+1;
+    }else out[category].push({name:r.name,visibility:r.private?"Private":"Public",status});
   }
-  rows.sort((a,b)=>a.name.localeCompare(b.name,"en"));
-  for(const [status,n] of Object.entries(counts))if(n)rows.push({name:`Private projects (${n})`,visibility:"Private",status,aggregate:true});
-  return rows;
+  for(const k of Object.keys(out)){
+    out[k].sort((a,b)=>a.name.localeCompare(b.name,"en"));
+    for(const [status,n] of Object.entries(counts[k]))out[k].push({name:`Private projects (${n})`,visibility:"Private",status});
+  }
+  return out;
 }
 
-function render(rows, owner, privateEnabled) {
-  const table=["| Project | Visibility | Status |","| --- | --- | --- |"];
-  for(const r of rows){
-    const name=r.name.replaceAll("_","\\_");
-    table.push(`| ${r.visibility==="Public"?`[${name}](https://github.com/${owner}/${encodeURIComponent(r.name)})`:name} | ${r.visibility} | ${r.status} |`);
-  }
+function render(rows,owner,privateEnabled,category){
+  const labels={"algoritimos-e-estrutura-de-dados-ii":"Algorithms and Data Structures II","trabalhointerdiciplinar-2026":"Interdisciplinary Project II — Back-End","deskflow-syncfix":"Deskflow SyncFix"};
+  const name=r=>labels[r.name.toLowerCase()]||r.name.replaceAll("_","\\_");
+  const link=r=>r.visibility==="Public"?`[${name(r)}](https://github.com/${owner}/${encodeURIComponent(r.name)})`:name(r);
+  if(category==="ACADEMIC")return rows.length?rows.map(r=>"- "+link(r)).join("\n"):"_No academic projects listed._";
+  const table=["| Project | Visibility | Status |","| --- | --- | --- |",...rows.map(r=>`| ${link(r)} | ${r.visibility} | ${r.status} |`)];
   if(!rows.length)table.push("| No qualifying projects | — | — |");
-  return table.join("\n")+"\n\n<sub>Automatically updated · Recent activity is an estimate, not a confirmed development status."+(!privateEnabled?" Private repositories are not connected.":" Private repositories are aggregated unless explicitly authorized.")+"</sub>";
+  if(category==="PROJECTS")table.push("","<sub>Automatically updated · Recent activity is not confirmation of active development."+(!privateEnabled?" Private repositories are not connected.":" Private projects are grouped unless explicitly authorized.")+"</sub>");
+  else table.push("","<sub>Published indicates a public release; Completed requires an explicit topic.</sub>");
+  return table.join("\n");
 }
 
-function replaceBlock(text, body) {
-  const a=text.indexOf("<!-- BEGIN AUTO PROJECTS -->"),b=text.indexOf("<!-- END AUTO PROJECTS -->");
-  if(a<0||b<a||text.indexOf("<!-- BEGIN AUTO PROJECTS -->",a+1)!==-1||text.indexOf("<!-- END AUTO PROJECTS -->",b+1)!==-1)throw Error("Project markers missing or duplicated");
-  return text.slice(0,a)+"<!-- BEGIN AUTO PROJECTS -->\n"+body+"\n"+text.slice(b);
+function replaceBlock(text,body,category){
+  const start=`<!-- BEGIN AUTO ${category} -->`,end=`<!-- END AUTO ${category} -->`;
+  const a=text.indexOf(start),b=text.indexOf(end);
+  if(a<0||b<a||text.indexOf(start,a+1)!==-1||text.indexOf(end,b+1)!==-1)throw Error("Project markers missing or duplicated");
+  return text.slice(0,a)+start+"\n"+body+"\n"+text.slice(b);
 }
 
 function selfTest(){
   const owner="example",now=Date.parse("2026-12-01T00:00:00Z");
-  const base={owner:{login:owner},private:false,created_at:"2026-11-29",pushed_at:"2026-11-30",topics:[]};
-  const fixtures=[{...base,name:"new-public"},{...base,name:"private-sensitive",private:true},{...base,name:"allowed-private",private:true,topics:["in-development","portfolio-public-name"]},{...base,name:"not-authorized",private:true,topics:["portfolio-public-name"]},{...base,name:"held",topics:["on-hold"]},{...base,name:"old",created_at:"2025-01-01",pushed_at:"2025-01-01"},{...base,name:"released"},{...base,name:"completed",topics:["completed"]},{...base,name:"archived",archived:true},{...base,name:"fork",fork:true},{...base,name:"example"},{...base,name:"confidential-name",private:true,topics:["confidential"]},{...base,name:"TrabalhoInterdiciplinar-2026"},{...base,name:"other",owner:{login:"other"}}];
-  const rows=classify(fixtures,owner,now,new Set(["released"]),true);
-  const md=render(rows,owner,true);
-  const check=(v)=>{if(!v)throw Error("Self-test failure")};
-  check(rows.length===4);check(md.includes("Private projects (2)"));check(md.includes("allowed-private"));check(!md.includes("private-sensitive")&&!md.includes("not-authorized")&&!md.includes("confidential-name"));check(md.includes("new-public")&&md.includes("On hold"));check(!md.includes("released")&&!md.includes("completed")&&!md.includes("archived"));check(classify(fixtures,owner,now,new Set(["released"]),false).length===2);
+  const b={owner:{login:owner},private:false,created_at:"2026-11-29",pushed_at:"2026-11-30",topics:[]};
+  const fixtures=[{...b,name:"new-public"},{...b,name:"secret-active",private:true},{...b,name:"allowed-private",private:true,topics:["in-development","portfolio-public-name"]},{...b,name:"private-completed",private:true,topics:["completed","portfolio-public-name"]},{...b,name:"private-school",private:true,topics:["academic"]},{...b,name:"released"},{...b,name:"active-release",topics:["in-development"]},{...b,name:"done",topics:["completed"]},{...b,name:"held",topics:["on-hold"]},{...b,name:"school",topics:["academic","in-development"]},{...b,name:"TrabalhoInterdiciplinar-2026"},{...b,name:"hidden",private:true,topics:["confidential","in-development","portfolio-public-name"]},{...b,name:"fork",fork:true},{...b,name:"archived",archived:true},{...b,name:"example"},{...b,name:"old",created_at:"2025-01-01",pushed_at:"2025-01-01"}];
+  const rows=classify(fixtures,owner,now,new Set(["released","active-release"]),true);
+  const check=x=>{if(!x)throw Error("Self-test failure")};
+  check(rows.PROJECTS.length===5&&rows.COMPLETED.length===3&&rows.ACADEMIC.length===3);
+  check(rows.COMPLETED.find(r=>r.name==="released").status==="Published");
+  check(rows.PROJECTS.find(r=>r.name==="active-release").status==="In progress");
+  check(rows.COMPLETED.find(r=>r.name==="done").status==="Completed");
+  const md=Object.keys(rows).map(k=>render(rows[k],owner,true,k)).join("\n");
+  check(!["secret-active","private-completed","private-school","hidden","archived"].some(n=>md.includes(n)));
+  check(md.includes("allowed-private")&&md.includes("Private projects (1)"));
+  check(Object.values(classify(fixtures,owner,now,new Set(["released"]),false)).flat().every(r=>r.visibility==="Public"));
   const original="before\n<!-- BEGIN AUTO PROJECTS -->\nold\n<!-- END AUTO PROJECTS -->\nafter";
-  const updated=replaceBlock(original,md);check(updated.startsWith("before\n")&&updated.endsWith("\nafter"));check(replaceBlock(updated,md)===updated);
-  let rejected=false;try{replaceBlock("missing",md)}catch{rejected=true}check(rejected);
+  const updated=replaceBlock(original,md,"PROJECTS");check(updated.startsWith("before\n")&&updated.endsWith("\nafter")&&replaceBlock(updated,md,"PROJECTS")===updated);
+  let rejected=false;try{replaceBlock("missing",md,"PROJECTS")}catch{rejected=true}check(rejected);
 }
-
 selfTest();
 if(process.argv.includes("--test")) {
   console.log("Project classification and privacy self-tests passed.");
@@ -92,9 +104,10 @@ if(process.argv.includes("--test")) {
     if(!Array.isArray(releases))throw Error("Invalid release response");
     if(releases.some(x=>!x.draft))released.add(r.name);
   }
-  const body=render(classify(repos,owner,Date.now(),released,privateEnabled),owner,privateEnabled);
+  const classified=classify(repos,owner,Date.now(),released,privateEnabled);
   const original=await readFile("README.md","utf8");
-  const updated=replaceBlock(original,body);
+  let updated=original;
+  for(const category of Object.keys(classified))updated=replaceBlock(updated,render(classified[category],owner,privateEnabled,category),category);
   if(updated!==original)await writeFile("README.md",updated);
   console.log("Project table processed; no private repository metadata logged.");
 }
