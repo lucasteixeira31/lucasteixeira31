@@ -1,0 +1,63 @@
+name: Developer OS — single playback only
+on:
+  push:
+    branches: ['test/developer-os-camo-20261201']
+    paths: ['.github/workflows/developer-os-single-playback.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.ref == 'refs/heads/test/developer-os-camo-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Change only the WebP ANIM loop count
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, struct
+          root=Path('experiments')
+          src=root/'developer-os-refined-v3.webp'
+          dst=root/'developer-os-refined-v3-once.webp'
+          report=json.loads((root/'developer-os-refined-v3-validation.json').read_text())
+          data=src.read_bytes()
+          assert hashlib.sha256(data).hexdigest()==report['sha256']=='c4b1e0bf4138a6cb6a5d97f0b1832f2ef31bb414c07e015c2115118c9a589747'
+          assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+          assert struct.unpack_from('<I',data,4)[0]+8==len(data)
+          pos=12; anim=[]; durations=[]
+          while pos<len(data):
+              tag=data[pos:pos+4]
+              size=struct.unpack_from('<I',data,pos+4)[0]
+              payload=pos+8
+              assert payload+size<=len(data)
+              if tag==b'ANIM':
+                  assert size==6
+                  anim.append(payload+4)
+              if tag==b'ANMF':
+                  assert size>=16
+                  durations.append(int.from_bytes(data[payload+12:payload+15],'little'))
+              pos=payload+size+(size%2)
+          assert pos==len(data) and len(anim)==1
+          assert len(durations)==853 and sum(durations)==34755
+          offset=anim[0]
+          assert data[offset:offset+2]==b'\x00\x00'
+          patched=data[:offset]+b'\x01\x00'+data[offset+2:]
+          assert len(patched)==len(data)
+          assert [i for i,(a,b) in enumerate(zip(data,patched)) if a!=b]==[offset]
+          dst.write_bytes(patched)
+          report.update({'loop':1,'review_playback':'single playback; stop on final frame','sha256':hashlib.sha256(patched).hexdigest(),'bytes':len(patched),'loop_patch':{'changed_bytes':1,'offset':offset,'all_frame_data_and_durations_unchanged':True,'source_sha256':hashlib.sha256(data).hexdigest()}})
+          (root/'developer-os-refined-v3-once-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+          readme=Path('README.md')
+          original=readme.read_text()
+          assert original.count('experiments/developer-os-refined-v3.webp')==1
+          readme.write_text(original.replace('experiments/developer-os-refined-v3.webp','experiments/developer-os-refined-v3-once.webp',1))
+          print('VERIFIED: one byte changed, 853 frames, 34755 ms, loop count 1')
+          PY
+      - name: Publish only to experimental branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md experiments/developer-os-refined-v3-once.webp experiments/developer-os-refined-v3-once-validation.json
+          git commit -m 'fix: play approved animation once without changing frames'
+          git push origin HEAD:refs/heads/test/developer-os-camo-20261201
