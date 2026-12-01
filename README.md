@@ -2,28 +2,18 @@
 
 <a name="directories"></a>
 
-<table>
-<tr>
-<td><strong>Developer OS</strong> / Directories</td>
-<td align="right"><a href="https://developer-os-terminal.vercel.app"><strong>&gt;_ Open terminal</strong></a></td>
-</tr>
-</table>
-
-Explore my portfolio through the directories below or use the interactive terminal. In the terminal, type `help` to list available commands, `ls` to list files and directories, and `tree` to display the full directory structure.
-
-<table>
-<tr>
-<td width="33%"><a href="#home"><strong>📁 /home/lucas</strong></a><br><sub>About me</sub></td>
-<td width="33%"><a href="#projects"><strong>📁 /usr/bin</strong></a><br><sub>Published projects</sub></td>
-<td width="33%"><a href="#applications"><strong>📁 /opt</strong></a><br><sub>In development</sub></td>
-</tr>
-<tr>
-<td><a href="#stack"><strong>📁 /etc</strong></a><br><sub>Technologies and tools</sub></td>
-<td><a href="#contributions"><strong>📁 /var/log</strong></a><br><sub>Open-source history</sub></td>
-<td><a href="#lab"><strong>📁 /tmp</strong></a><br><sub>Experimental lab</sub></td>
-</tr>
-<tr><td colspan="3"><a href="#contact"><strong>📄 /home/lucas/contact.txt</strong></a><br><sub>Contact</sub></td></tr>
-</table>
+<p align="center"><img src="assets/file-explorer/header.svg" width="896" alt="Developer OS — File Explorer" /></p>
+<p align="center">
+<a href="#home"><img src="assets/file-explorer/home.svg" width="214" height="106" alt="/home/lucas — About me" /></a>
+<a href="#projects"><img src="assets/file-explorer/projects.svg" width="214" height="106" alt="/usr/bin — Published projects" /></a>
+<a href="#applications"><img src="assets/file-explorer/applications.svg" width="214" height="106" alt="/opt — In development" /></a>
+<a href="#stack"><img src="assets/file-explorer/stack.svg" width="214" height="106" alt="/etc — Technologies &amp; tools" /></a>
+</p>
+<p align="center">
+<a href="#contributions"><img src="assets/file-explorer/contributions.svg" width="214" height="106" alt="/var/log — Open-source history" /></a>
+<a href="#lab"><img src="assets/file-explorer/lab.svg" width="214" height="106" alt="/tmp — Experimental lab" /></a>
+<a href="#contact"><img src="assets/file-explorer/contact.svg" width="214" height="106" alt="contact.txt — Contact" /></a>
+</p>
 
 <a name="home"></a>
 
@@ -86,11 +76,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 
 ## Experimental lab · `/tmp`
 
-**Developer OS** — a portfolio experiment combining pixel-art animation, a Linux-inspired interface, and a virtual terminal.
-
-[Open terminal](https://developer-os-terminal.vercel.app)
-
-The terminal uses a read-only virtual file system and does not execute commands on real servers.
+**Developer OS** — a portfolio experiment combining pixel-art animation and a Linux-inspired file explorer within GitHub.
 
 <a name="contact"></a>
 
@@ -100,4 +86,4 @@ The terminal uses a read-only virtual file system and does not execute commands 
 
 ---
 
-[Back to directories](#directories) · [Open terminal](https://developer-os-terminal.vercel.app)
+[Back to directories](#directories)
