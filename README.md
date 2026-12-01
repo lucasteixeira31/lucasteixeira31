@@ -147,6 +147,8 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>✉️ &nbsp; Contact</strong></summary>
 
-- <a href="https://github.com/lucasteixeira31"><img src="assets/contact-icons/github-link.svg" width="78" height="20" alt="GitHub" /></a>
+<br />
+
+- <a href="https://github.com/lucasteixeira31"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-icons/github-link-dark.svg" /><img src="assets/contact-icons/github-link.svg" width="78" height="20" alt="GitHub" /></picture></a>
 
 </details>
