@@ -148,6 +148,8 @@ jobs:
               sheet.paste(frames[i],(0,yy+24),frames[i])
           sheet.save('assets/developer-os-name-preview.png')
           print('Encoding')
+          # Accelerate only the lead-in; preserve push/reveal/finale durations.
+          durations=[(d*4+2)//5 if i<start_i else d for i,d in enumerate(durations)]
           frames[0].save(target,format='WEBP',save_all=True,append_images=frames[1:],duration=durations,loop=loop,lossless=True,quality=100,method=2,exact=True)
           del frames
           with Image.open(target) as out:
