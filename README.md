@@ -31,9 +31,9 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 <!-- BEGIN AUTO PROJECTS -->
 | Project | Visibility | Status |
 | --- | --- | --- |
-| No qualifying projects | — | — |
+| Private projects (9) | Private | Recently active |
 
-<sub>Automatically updated · Recent activity is an estimate, not a confirmed development status. Private repositories are not connected.</sub>
+<sub>Automatically updated · Recent activity is an estimate, not a confirmed development status. Private repositories are aggregated unless explicitly authorized.</sub>
 <!-- END AUTO PROJECTS -->
 
 </details>
