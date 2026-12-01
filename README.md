@@ -1,31 +1,22 @@
 <img src="experiments/developer-os-refined-v3-once.webp" alt="Developer OS — animated introduction" width="896" height="181" />
 
-<a name="directories"></a>
+## File Explorer
 
-<p align="center"><img src="assets/file-explorer/header.svg" width="896" alt="Developer OS — File Explorer" /></p>
-<p align="center">
-<a href="#home"><img src="assets/file-explorer/home.svg" width="214" height="106" alt="/home/lucas — About me" /></a>
-<a href="#projects"><img src="assets/file-explorer/projects.svg" width="214" height="106" alt="/usr/bin — Published projects" /></a>
-<a href="#applications"><img src="assets/file-explorer/applications.svg" width="214" height="106" alt="/opt — In development" /></a>
-<a href="#stack"><img src="assets/file-explorer/stack.svg" width="214" height="106" alt="/etc — Technologies &amp; tools" /></a>
-</p>
-<p align="center">
-<a href="#contributions"><img src="assets/file-explorer/contributions.svg" width="214" height="106" alt="/var/log — Open-source history" /></a>
-<a href="#lab"><img src="assets/file-explorer/lab.svg" width="214" height="106" alt="/tmp — Experimental lab" /></a>
-<a href="#contact"><img src="assets/file-explorer/contact.svg" width="214" height="106" alt="contact.txt — Contact" /></a>
-</p>
+`Computer /`
 
-<a name="home"></a>
+Select a directory to expand its contents. Select it again to collapse it.
 
-## About me · `/home/lucas`
+<details>
+<summary><strong>📁 /home/lucas</strong> &nbsp;—&nbsp; About me</summary>
 
 Computer Science student at PUC Minas, focused on systems development and information security.
 
 Development, creativity, and technology guide the growth of my portfolio. My interests include backend development, APIs, databases, web applications, and automation.
 
-<a name="projects"></a>
+</details>
 
-## Published projects · `/usr/bin`
+<details>
+<summary><strong>📁 /usr/bin</strong> &nbsp;—&nbsp; Published projects</summary>
 
 ### Deskflow SyncFix
 
@@ -44,9 +35,10 @@ An independent open-source project addressing synchronization issues between Lin
 
 Development was AI-assisted. I defined the requirements and validated the original setup on physical hardware.
 
-<a name="applications"></a>
+</details>
 
-## In development · `/opt`
+<details>
+<summary><strong>📁 /opt</strong> &nbsp;—&nbsp; In development</summary>
 
 | Project | Objective |
 | --- | --- |
@@ -54,9 +46,10 @@ Development was AI-assisted. I defined the requirements and validated the origin
 | REST API | Routes, databases, authentication, and frontend/backend integration |
 | Personal portfolio | Showcase projects and professional journey |
 
-<a name="stack"></a>
+</details>
 
-## Technologies and tools · `/etc`
+<details>
+<summary><strong>📁 /etc</strong> &nbsp;—&nbsp; Technologies and tools</summary>
 
 | Area | Technologies |
 | --- | --- |
@@ -65,25 +58,26 @@ Development was AI-assisted. I defined the requirements and validated the origin
 | Tools | Git, GitHub, VS Code, npm |
 | Experience with Deskflow SyncFix | C++, Python, Bash, Linux, X11, XKB, OpenSSH, GitHub Actions |
 
-<a name="contributions"></a>
+</details>
 
-## Open-source history · `/var/log`
+<details>
+<summary><strong>📁 /var/log</strong> &nbsp;—&nbsp; Open-source history</summary>
 
 - [Deskflow SyncFix — commit history](https://github.com/lucasteixeira31/deskflow-syncfix/commits/main/)
 - [Deskflow SyncFix — release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
 
-<a name="lab"></a>
+</details>
 
-## Experimental lab · `/tmp`
+<details>
+<summary><strong>📁 /tmp</strong> &nbsp;—&nbsp; Experimental lab</summary>
 
 **Developer OS** — a portfolio experiment combining pixel-art animation and a Linux-inspired file explorer within GitHub.
 
-<a name="contact"></a>
+</details>
 
-## Contact · `/home/lucas/contact.txt`
+<details>
+<summary><strong>📄 /home/lucas/contact.txt</strong> &nbsp;—&nbsp; Contact</summary>
 
 [GitHub — lucasteixeira31](https://github.com/lucasteixeira31)
 
----
-
-[Back to directories](#directories)
+</details>
