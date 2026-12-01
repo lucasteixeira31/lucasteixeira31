@@ -51,7 +51,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <summary><img src="assets/credential-icons/cisco.svg" width="18" height="18" alt="" /> &nbsp;<strong>Cisco Networking Academy</strong> <sub>· 2</sub></summary>
 <ul>
 <li><a href="https://www.credly.com/badges/50c68e05-2a88-45fa-b1f7-87d957c28a26/linked_in_profile">Networking Basics</a></li>
-<li>Introduction to Cybersecurity</li>
+<li><a href="https://www.credly.com/badges/267d2cf7-36dd-4a37-b6d9-6cbe1e8b8137/linked_in_profile">Introduction to Cybersecurity</a></li>
 </ul>
 </details>
 </li>
