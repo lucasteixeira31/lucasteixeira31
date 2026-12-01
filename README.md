@@ -83,7 +83,7 @@ Development was AI-assisted. I defined the requirements and validated the origin
 </ul>
 <strong>AI fluency</strong>
 <ul>
-<li>Teaching the AI Fluency Framework</li>
+<li><a href="https://verify.skilljar.com/c/j8behqj9tngt">Teaching AI Fluency</a></li>
 <li>AI Fluency: Framework &amp; Foundations</li>
 <li>AI Fluency for Students</li>
 <li>AI Fluency for Small Businesses</li>
