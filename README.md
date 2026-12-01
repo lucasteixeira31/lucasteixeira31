@@ -1,4 +1,4 @@
-<img src="assets/developer-os-cropped-lossless.webp" alt="Developer OS — animação experimental" width="896" height="181" />
+<img src="assets/developer-os-name-reveal.webp" alt="Developer OS — animação experimental" width="896" height="181" />
 
 # Lucas Junio
 

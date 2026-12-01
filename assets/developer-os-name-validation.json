@@ -1,0 +1,22 @@
+{
+  "frames": 990,
+  "duration_ms": 34755,
+  "size": [
+    896,
+    181
+  ],
+  "loop": 1,
+  "start_frame": 511,
+  "full_reveal_frame": 774,
+  "text_box": [
+    32,
+    84,
+    352,
+    35
+  ],
+  "changed_frames": 471,
+  "reveal_steps": 202,
+  "sha256": "d3784639a3bd5affd85625a0e54e1517b0623fa4f263fd3c671fcec299f7535d",
+  "bytes": 7897836,
+  "source_blob": "1e6658230697671e77f40d2a6f660019b701cb0e"
+}
