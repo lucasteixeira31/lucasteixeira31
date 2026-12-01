@@ -150,6 +150,15 @@ jobs:
           print('Encoding')
           # Accelerate only the lead-in; preserve push/reveal/finale durations.
           durations=[(d*4+2)//5 if i<start_i else d for i,d in enumerate(durations)]
+          target_ms=sum(durations[:start_i]); floor_ms=11
+          weights=[max(0,d-floor_ms) for d in durations[:start_i]]
+          remaining=target_ms-floor_ms*start_i; total_weight=sum(weights)
+          assert remaining>=0 and total_weight>0
+          allocated=[floor_ms+remaining*w//total_weight for w in weights]
+          order=sorted(range(start_i),key=lambda i:(-(remaining*weights[i]%total_weight),i))
+          for i in order[:target_ms-sum(allocated)]: allocated[i]+=1
+          durations[:start_i]=allocated
+          assert sum(allocated)==target_ms and min(allocated)>=11
           frames[0].save(target,format='WEBP',save_all=True,append_images=frames[1:],duration=durations,loop=loop,lossless=True,quality=100,method=2,exact=True)
           del frames
           with Image.open(target) as out:
