@@ -1,0 +1,48 @@
+{
+  "geometry": {
+    "width": 896,
+    "shift": 84,
+    "pickup": {
+      "a": 6.314999999999999,
+      "b": 6.714999999999999,
+      "c": 8.514999999999999,
+      "d": 10.315,
+      "x0": 312,
+      "xPick": 328,
+      "xEnd": 410
+    },
+    "push": {
+      "start": 15.895,
+      "stand": 16.715,
+      "begin": 17.835,
+      "edge": 444,
+      "width": 60,
+      "contact": 428.88,
+      "dist": 216,
+      "stop": 22.635,
+      "end": 32.565
+    },
+    "installedAnchor": [
+      449.1,
+      80.63
+    ],
+    "actors": [
+      null,
+      null,
+      null
+    ]
+  },
+  "timing": {
+    "t": 0,
+    "end": 34.755,
+    "install": 15.014999999999999,
+    "light": 15.895,
+    "stow": 16.075
+  },
+  "embedded_assets_preserved": 270,
+  "preview_frames": 126,
+  "preview_fps": 12,
+  "preview_start": 8.014999999999999,
+  "preview_end": 18.395,
+  "visual_approval": "pending"
+}
