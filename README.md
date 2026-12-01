@@ -70,9 +70,9 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <strong>AI development &amp; integrations</strong>
 <ul>
 <li><a href="https://verify.skilljar.com/c/vsdz9nyhndji">Claude Code in Action</a></li>
-<li>Claude Code 101</li>
-<li>Claude 101</li>
-<li>Building with the Claude API</li>
+<li><a href="https://verify.skilljar.com/c/8iwuatpb9i5i">Claude Code 101</a></li>
+<li><a href="https://verify.skilljar.com/c/ucjxxn42rbuj">Claude 101</a></li>
+<li><a href="https://verify.skilljar.com/c/ixnwi2tarz7u">Building with the Claude API</a></li>
 <li><a href="https://verify.skilljar.com/c/cfm2v27p8b4d">Introduction to Model Context Protocol</a></li>
 <li><a href="https://verify.skilljar.com/c/ghmxbvq3f5oe">Model Context Protocol: Advanced Topics</a></li>
 <li><a href="https://verify.skilljar.com/c/mtvzkmr9246f">Introduction to subagents</a></li>
@@ -84,9 +84,9 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <strong>AI fluency</strong>
 <ul>
 <li><a href="https://verify.skilljar.com/c/j8behqj9tngt">Teaching AI Fluency</a></li>
-<li>AI Fluency: Framework &amp; Foundations</li>
-<li>AI Fluency for Students</li>
-<li>AI Fluency for Small Businesses</li>
+<li><a href="https://verify.skilljar.com/c/6s2drrvndg2m">AI Fluency: Framework &amp; Foundations</a></li>
+<li><a href="https://verify.skilljar.com/c/a8eh6eo2ff52">AI Fluency for students</a></li>
+<li><a href="https://verify.skilljar.com/c/g5w3dvwhcedn">AI Fluency for Small Businesses</a></li>
 <li>AI Fluency for Nonprofits</li>
 <li>AI Fluency for Educators</li>
 <li>AI Capabilities and Limitations</li>
