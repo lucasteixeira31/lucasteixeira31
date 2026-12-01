@@ -28,11 +28,13 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 <details>
 <summary><strong>🛠️ &nbsp; In development</strong></summary>
 
-| Project | Objective |
-| --- | --- |
-| Administrative system | Data organization, record management, and information control |
-| REST API | Routes, databases, authentication, and frontend/backend integration |
-| Personal portfolio | Showcase projects and professional journey |
+<!-- BEGIN AUTO PROJECTS -->
+| Project | Visibility | Status |
+| --- | --- | --- |
+| No qualifying projects | — | — |
+
+<sub>Automatically updated · Recent activity is an estimate, not a confirmed development status. Private repositories are not connected.</sub>
+<!-- END AUTO PROJECTS -->
 
 </details>
 

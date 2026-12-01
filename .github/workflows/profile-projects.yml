@@ -1,0 +1,43 @@
+name: Update development projects
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - test/developer-os-camo-20261201
+    paths:
+      - '.github/workflows/profile-projects.yml'
+      - 'scripts/update-profile-projects.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-projects-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test classification and privacy
+        run: node scripts/update-profile-projects.mjs --test
+      - name: Refresh project table
+        env:
+          PORTFOLIO_OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PORTFOLIO_METADATA_TOKEN: ${{ secrets.PORTFOLIO_METADATA_TOKEN }}
+        run: node scripts/update-profile-projects.mjs
+      - name: Commit only when changed
+        run: |
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'chore: refresh development projects'
+          git push origin "HEAD:${GITHUB_REF}"
