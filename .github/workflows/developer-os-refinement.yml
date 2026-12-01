@@ -1,0 +1,194 @@
+name: Developer OS — name and compact counter refinement
+on:
+  push:
+    branches: ['test/developer-os-camo-20261201']
+    paths: ['.github/workflows/developer-os-refinement.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/test/developer-os-camo-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore unchanged source and verify 270 assets
+        run: python3 experiments/build-centered-platform.py
+      - name: Refine editable composition without changing embedded sprites
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('experiments')
+          source=(root/'developer-os-platform-centered-editor.html').read_text()
+          html=source
+          def once(a,b):
+              global html
+              assert html.count(a)==1,(a,html.count(a))
+              html=html.replace(a,b,1)
+          once('<div id="stage"><div id="counterLayer"', '<div id="stage"><canvas id="nameLayer" width="896" height="260" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas><div id="counterLayer"')
+          once('e.style.height=60/H*100+"%";','e.style.height=50/H*100+"%";')
+          once('y:150,width:220,height:60,light:', 'y:150,width:220,height:50,light:')
+          # Keep the original upper contact plane so the seated characters never float.
+          once('function render(){renderCounter();', '''function nameGeometry(){
+            const p=pushPlan(),ctx=$('nameLayer').getContext('2d'),cx=W/2,cy=175,stroke=5;
+            const target=p.contact+p.dist-55,trail=6;
+            let size=34,m,left,right;
+            do{
+              ctx.font='bold '+size+'px "DejaVu Sans", sans-serif';
+              ctx.textAlign='left';ctx.textBaseline='alphabetic';
+              m=ctx.measureText('Lucas Teixeira');
+              const half=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight+stroke)/2;
+              left=cx-half;right=cx+half;
+              if(right<=target-trail)break;
+              size--;
+            }while(size>=18);
+            const x=left+stroke/2+m.actualBoundingBoxLeft;
+            const baseline=cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+            const s3=t>=p.begin?s3Follow()[2]:null;
+            const edge=s3===null?left:Math.max(left,Math.min(right,s3-trail));
+            return {x,baseline,left,right,cx,cy,size,stroke,edge,s3,target,trail,pushBegin:p.begin,pushStop:p.stop};
+          }
+          function renderName(){
+            const c=$('nameLayer'),ctx=c.getContext('2d'),n=nameGeometry();
+            ctx.clearRect(0,0,W,H);
+            if(n.edge<=n.left)return;
+            ctx.save();
+            ctx.beginPath();ctx.rect(n.left,0,n.edge-n.left,H);ctx.clip();
+            ctx.font='bold '+n.size+'px "DejaVu Sans", sans-serif';
+            ctx.textAlign='left';ctx.textBaseline='alphabetic';
+            ctx.lineJoin='round';ctx.lineWidth=n.stroke;
+            ctx.strokeStyle='#242a33';ctx.fillStyle='#e0e5ed';
+            ctx.strokeText('Lucas Teixeira',n.x,n.baseline);
+            ctx.fillText('Lucas Teixeira',n.x,n.baseline);
+            ctx.restore();
+          }
+          window.captureName=nameGeometry;
+          function render(){renderCounter();renderName();''')
+          assets=lambda s:re.findall(r'data:image/png;base64,[A-Za-z0-9+/=]+',s)
+          assert assets(source)==assets(html) and len(assets(html))==270
+          (root/'developer-os-refined-editor.html').write_text(html)
+          print('Refined editor: 270 identical embedded images')
+          PY
+      - name: Install renderer
+        run: |
+          python3 -m pip install Pillow==12.3.0 playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Render complete scene and validate output
+        run: |
+          python3 -u - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import json, hashlib
+          from PIL import Image, ImageChops
+          from playwright.sync_api import sync_playwright
+          root=Path('experiments')
+          original=Path('assets/developer-os-cropped-lossless.webp')
+          assert original.exists()
+          durations=[]
+          with Image.open(original) as src:
+              assert src.n_frames==990 and src.size==(896,181)
+              loop=src.info['loop']
+              for i in range(src.n_frames):
+                  src.seek(i);src.load()
+                  durations.append(int(src.info['duration']))
+          assert sum(durations)==34755
+          frames=[]; errors=[]; elapsed=0; reveal=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage'])
+              page=browser.new_page(viewport={'width':1120,'height':1000},device_scale_factor=1)
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto((root/'developer-os-refined-editor.html').resolve().as_uri(),wait_until='load',timeout=120000)
+              page.wait_for_function('typeof window.captureGeometry==="function"')
+              page.evaluate('window.captureSeek(0)')
+              page.add_style_tag(content='#stage{width:896px!important;height:260px!important;border:0!important;background:transparent!important;aspect-ratio:auto!important}html,body{background:transparent!important}#floor,#wall{display:none!important}')
+              geom=page.evaluate('window.captureGeometry()')
+              timing=page.evaluate('window.captureState()')
+              assert geom['push']['edge']==444 and geom['push']['edge']+geom['push']['dist']==660
+              assert abs(geom['installedAnchor'][0]-448)<=2
+              assert abs(timing['end']*1000-sum(durations))<1
+              stage=page.locator('#stage')
+              counter=page.evaluate('window.captureCounter()')
+              assert counter['height']==50 and counter['y']==150 and counter['width']==220
+              name=page.evaluate('window.captureName()')
+              assert abs((name['left']+name['right'])/2-448)<.001 and name['stroke']==5
+              assert name['right']<=name['target']-name['trail']
+              assert name['size']>=18
+              for i,d in enumerate(durations):
+                  page.evaluate("""async t=>{window.captureSeek(t);await Promise.all(['a1','a2','a3','lamp','counterDark','counterLit'].map(id=>{let e=document.getElementById(id);return e&&e.getAttribute('src')?e.decode().catch(()=>{}):Promise.resolve()}));renderLighting();}""",elapsed/1000)
+                  im=Image.open(BytesIO(stage.screenshot(omit_background=True,animations='disabled',timeout=30000))).convert('RGBA')
+                  assert im.size==(896,260)
+                  frames.append(im)
+                  n=page.evaluate('window.captureName()')
+                  assert n['left']<=n['edge']<=n['right']
+                  if n['s3'] is not None and n['left']<n['edge']<n['right']:
+                      assert abs(n['edge']-(n['s3']-n['trail']))<.001
+                  reveal.append(n['edge'])
+                  elapsed+=d
+                  if i%100==0: print('Rendered',i,'of',len(durations),flush=True)
+              assert not errors,errors
+              assert reveal[0]==name['left'] and reveal[-1]==name['right']
+              assert all(b>=a-1e-6 for a,b in zip(reveal,reveal[1:]))
+              assert len(set(reveal))>=10
+              assert elapsed==34755
+              browser.close()
+          bounds=[f.getchannel('A').getbbox() for f in frames]
+          top=min(79,min(b[1] for b in bounds if b))
+          frames=[f.crop((0,top,896,260)) for f in frames]
+          def digest(f):
+              # Ignore RGB values in fully transparent pixels.
+              mask=f.getchannel('A').point(lambda a:255 if a else 0)
+              rgb=Image.composite(f.convert('RGB'),Image.new('RGB',f.size),mask)
+              return hashlib.sha256(rgb.tobytes()+f.getchannel('A').tobytes()).hexdigest()
+          # WebP may merge consecutive identical frames; canonicalize before validating.
+          canonical=[]; hashes=[]; times=[]
+          for f,d in zip(frames,durations):
+              h=digest(f)
+              if hashes and h==hashes[-1]: times[-1]+=d
+              else: canonical.append(f);hashes.append(h);times.append(d)
+          target=root/'developer-os-refined.webp'
+          canonical[0].save(target,format='WEBP',save_all=True,append_images=canonical[1:],duration=times,loop=loop,lossless=True,quality=100,method=2,exact=True)
+          with Image.open(target) as out:
+              assert out.size==(896,260-top)
+              assert out.info['loop']==loop
+              got_hashes=[];got_times=[]
+              for i in range(out.n_frames):
+                  out.seek(i);out.load()
+                  h=digest(out.convert('RGBA'));d=out.info['duration']
+                  if got_hashes and got_hashes[-1]==h: got_times[-1]+=d
+                  else: got_hashes.append(h);got_times.append(d)
+              assert got_hashes==hashes and got_times==times
+              encoded_frames=out.n_frames
+          report={'source_samples':len(frames),'encoded_frames':encoded_frames,'duration_ms':sum(times),'size':[896,260-top],'top_crop':top,'loop':loop,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'embedded_assets_preserved':270,'counter':'static render only; live integration not performed','visual_approval':'installation preview approved; full scene pending review','geometry':geom}
+          report.update({'name':name,'reveal_steps':len(set(reveal)),'counter_height_px':50,'counter_top_px':150,'counter_reduction_pct':100/6,'visual_approval':'refinement pending'})
+          assert top==79 and report['bytes']<100_000_000
+          # Human review sheet: same scene on GitHub light and dark backgrounds.
+          from PIL import ImageDraw
+          first=next(i for i,v in enumerate(reveal) if v>name['left'])
+          mid=next(i for i,v in enumerate(reveal) if v>448)
+          full=next(i for i,v in enumerate(reveal) if v==name['right'])
+          picks=[first,mid,full,len(frames)-1]
+          sheet=Image.new('RGB',(1792,205*len(picks)),(255,255,255))
+          draw=ImageDraw.Draw(sheet)
+          for k,i in enumerate(picks):
+              for j,bg in enumerate([(255,255,255),(13,17,23)]):
+                  tile=Image.new('RGB',(896,205),bg)
+                  tile.paste(frames[i],(0,24),frames[i])
+                  ImageDraw.Draw(tile).text((10,5),f'Frame {i} | '+('Light' if j==0 else 'Dark'),fill=(20,20,20) if j==0 else (230,230,230))
+                  sheet.paste(tile,(j*896,k*205))
+          sheet.save(root/'developer-os-refined-review.png')
+          (root/'developer-os-refined-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+          (root/'refined-test.md').write_text('<img src="developer-os-refined.webp" alt="Developer OS — centered full scene" width="896" />\n\nExperimental full render. No production changes.\n')
+          readme=Path('README.md')
+          old=readme.read_text()
+          assert old.count('experiments/developer-os-centered-full.webp')==1
+          readme.write_text(old.replace('experiments/developer-os-centered-full.webp','experiments/developer-os-refined.webp',1))
+          print('VERIFIED',json.dumps(report),flush=True)
+          PY
+      - name: Commit validated refinement to experimental README
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md experiments/developer-os-refined-editor.html experiments/developer-os-refined.webp experiments/developer-os-refined-validation.json experiments/refined-test.md experiments/developer-os-refined-review.png
+          git commit -m 'test: center outlined name with S3-linked reveal and compact counter'
+          git push origin HEAD:refs/heads/test/developer-os-camo-20261201
