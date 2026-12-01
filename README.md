@@ -165,12 +165,6 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>✉️ &nbsp; Contact</strong></summary>
 
-<dl>
-<dd>
-
-- <a href="https://github.com/lucasteixeira31"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/technology-icons/github-light.svg" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="16" height="16" /></picture> &nbsp; GitHub</a>
-
-</dd>
-</dl>
+- <picture><source media="(prefers-color-scheme: dark)" srcset="assets/technology-icons/github-light.svg" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="16" height="16" /></picture> <a href="https://github.com/lucasteixeira31">GitHub</a>
 
 </details>
