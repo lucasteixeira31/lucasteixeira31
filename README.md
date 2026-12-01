@@ -1,103 +1,103 @@
-<img src="experiments/developer-os-refined-v3-once.webp" alt="Developer OS — animação experimental" width="896" height="181" />
+<img src="experiments/developer-os-refined-v3-once.webp" alt="Developer OS — animated introduction" width="896" height="181" />
 
-<a name="diretorios"></a>
+<a name="directories"></a>
 
 <table>
 <tr>
-<td><strong>Developer OS</strong> / Diretórios</td>
-<td align="right"><a href="https://developer-os-terminal.vercel.app"><strong>&gt;_ Abrir terminal</strong></a></td>
+<td><strong>Developer OS</strong> / Directories</td>
+<td align="right"><a href="https://developer-os-terminal.vercel.app"><strong>&gt;_ Open terminal</strong></a></td>
 </tr>
 </table>
 
-Explore o portfólio pelos diretórios abaixo ou navegue pelo terminal interativo. No terminal, digite `help` para listar os comandos, `ls` para listar as pastas e `tree` para visualizar toda a estrutura.
+Explore my portfolio through the directories below or use the interactive terminal. In the terminal, type `help` to list available commands, `ls` to list files and directories, and `tree` to display the full directory structure.
 
 <table>
 <tr>
-<td width="33%"><a href="#home"><strong>📁 /home/lucas</strong></a><br><sub>Sobre mim</sub></td>
-<td width="33%"><a href="#projetos"><strong>📁 /usr/bin</strong></a><br><sub>Projetos publicados</sub></td>
-<td width="33%"><a href="#aplicacoes"><strong>📁 /opt</strong></a><br><sub>Em desenvolvimento</sub></td>
+<td width="33%"><a href="#home"><strong>📁 /home/lucas</strong></a><br><sub>About me</sub></td>
+<td width="33%"><a href="#projects"><strong>📁 /usr/bin</strong></a><br><sub>Published projects</sub></td>
+<td width="33%"><a href="#applications"><strong>📁 /opt</strong></a><br><sub>In development</sub></td>
 </tr>
 <tr>
-<td><a href="#stack"><strong>📁 /etc</strong></a><br><sub>Tecnologias e ferramentas</sub></td>
-<td><a href="#contribuicoes"><strong>📁 /var/log</strong></a><br><sub>Histórico open source</sub></td>
-<td><a href="#laboratorio"><strong>📁 /tmp</strong></a><br><sub>Laboratório experimental</sub></td>
+<td><a href="#stack"><strong>📁 /etc</strong></a><br><sub>Technologies and tools</sub></td>
+<td><a href="#contributions"><strong>📁 /var/log</strong></a><br><sub>Open-source history</sub></td>
+<td><a href="#lab"><strong>📁 /tmp</strong></a><br><sub>Experimental lab</sub></td>
 </tr>
-<tr><td colspan="3"><a href="#contato"><strong>📄 /home/lucas/contact.txt</strong></a><br><sub>Contato</sub></td></tr>
+<tr><td colspan="3"><a href="#contact"><strong>📄 /home/lucas/contact.txt</strong></a><br><sub>Contact</sub></td></tr>
 </table>
 
 <a name="home"></a>
 
-## Sobre mim · `/home/lucas`
+## About me · `/home/lucas`
 
-Estudante de Ciência da Computação na PUC Minas, com foco em desenvolvimento de sistemas e segurança da informação.
+Computer Science student at PUC Minas, focused on systems development and information security.
 
-Desenvolvimento, criatividade e tecnologia orientam a construção do meu portfólio. Tenho interesse em backend, APIs, bancos de dados, aplicações web e automação.
+Development, creativity, and technology guide the growth of my portfolio. My interests include backend development, APIs, databases, web applications, and automation.
 
-<a name="projetos"></a>
+<a name="projects"></a>
 
-## Projetos publicados · `/usr/bin`
+## Published projects · `/usr/bin`
 
 ### Deskflow SyncFix
 
-Projeto open source independente para correção de problemas de sincronização entre computadores Linux utilizando Deskflow e X11.
+An independent open-source project addressing synchronization issues between Linux computers using Deskflow and X11.
 
-- Sincronização bidirecional do Caps Lock.
-- Correção de atalhos de teclado.
-- Compartilhamento de textos UTF-8 e imagens PNG via SSH.
-- Recuperação seletiva de teclas modificadoras.
-- Testes automatizados em ambientes isolados e integração contínua.
-- Documentação bilíngue.
+- Bidirectional Caps Lock synchronization.
+- Keyboard shortcut fixes.
+- UTF-8 text and PNG image sharing via SSH.
+- Selective modifier-key recovery.
+- Automated testing in isolated environments and continuous integration.
+- Bilingual documentation.
 
-**Tecnologias:** C++, Python, Bash, Linux, X11, XKB, OpenSSH, Git e GitHub Actions.
+**Technologies:** C++, Python, Bash, Linux, X11, XKB, OpenSSH, Git, and GitHub Actions.
 
-[Repositório](https://github.com/lucasteixeira31/deskflow-syncfix) · [Release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
+[Repository](https://github.com/lucasteixeira31/deskflow-syncfix) · [Release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
 
-O desenvolvimento foi assistido por IA. Defini os requisitos e realizei a homologação física da instalação original.
+Development was AI-assisted. I defined the requirements and validated the original setup on physical hardware.
 
-<a name="aplicacoes"></a>
+<a name="applications"></a>
 
-## Em desenvolvimento · `/opt`
+## In development · `/opt`
 
-| Projeto | Objetivo |
+| Project | Objective |
 | --- | --- |
-| Sistema administrativo | Organização de dados, cadastro e controle de informações |
-| API REST | Rotas, banco de dados, autenticação e integração entre frontend e backend |
-| Portfólio pessoal | Apresentação de projetos e trajetória |
+| Administrative system | Data organization, record management, and information control |
+| REST API | Routes, databases, authentication, and frontend/backend integration |
+| Personal portfolio | Showcase projects and professional journey |
 
 <a name="stack"></a>
 
-## Tecnologias e ferramentas · `/etc`
+## Technologies and tools · `/etc`
 
-| Área | Tecnologias |
+| Area | Technologies |
 | --- | --- |
-| Web | JavaScript, HTML, CSS, layout responsivo |
-| Banco de dados (em formação) | PostgreSQL, SQL e modelagem |
-| Ferramentas | Git, GitHub, VS Code, npm |
-| Experiência no Deskflow SyncFix | C++, Python, Bash, Linux, X11, XKB, OpenSSH, GitHub Actions |
+| Web | JavaScript, HTML, CSS, responsive design |
+| Databases (currently learning) | PostgreSQL, SQL, and data modeling |
+| Tools | Git, GitHub, VS Code, npm |
+| Experience with Deskflow SyncFix | C++, Python, Bash, Linux, X11, XKB, OpenSSH, GitHub Actions |
 
-<a name="contribuicoes"></a>
+<a name="contributions"></a>
 
-## Histórico open source · `/var/log`
+## Open-source history · `/var/log`
 
-- [Deskflow SyncFix — histórico de commits](https://github.com/lucasteixeira31/deskflow-syncfix/commits/main/)
+- [Deskflow SyncFix — commit history](https://github.com/lucasteixeira31/deskflow-syncfix/commits/main/)
 - [Deskflow SyncFix — release v0.1.0](https://github.com/lucasteixeira31/deskflow-syncfix/releases/tag/v0.1.0)
 
-<a name="laboratorio"></a>
+<a name="lab"></a>
 
-## Laboratório experimental · `/tmp`
+## Experimental lab · `/tmp`
 
-**Developer OS** — experimento de portfólio que combina animação pixel art, interface inspirada em Linux e terminal virtual.
+**Developer OS** — a portfolio experiment combining pixel-art animation, a Linux-inspired interface, and a virtual terminal.
 
-[Abrir terminal](https://developer-os-terminal.vercel.app)
+[Open terminal](https://developer-os-terminal.vercel.app)
 
-O terminal utiliza um sistema de arquivos virtual somente leitura e não executa comandos em servidores reais.
+The terminal uses a read-only virtual file system and does not execute commands on real servers.
 
-<a name="contato"></a>
+<a name="contact"></a>
 
-## Contato · `/home/lucas/contact.txt`
+## Contact · `/home/lucas/contact.txt`
 
 [GitHub — lucasteixeira31](https://github.com/lucasteixeira31)
 
 ---
 
-[Voltar aos diretórios](#diretorios) · [Abrir terminal](https://developer-os-terminal.vercel.app)
+[Back to directories](#directories) · [Open terminal](https://developer-os-terminal.vercel.app)
