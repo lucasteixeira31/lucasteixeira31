@@ -132,15 +132,12 @@ Development was AI-assisted. I defined the requirements and validated the origin
 </details>
 
 <details>
-<summary><strong>🧪 &nbsp; Experimental lab</strong></summary>
+<summary><strong>🎓 &nbsp; Academic projects</strong></summary>
 
-<ul>
-<li>
+<br />
 
-**Developer OS** — a portfolio experiment combining pixel-art animation and an interactive portfolio within GitHub.
-
-</li>
-</ul>
+- [Algorithms and Data Structures II](https://github.com/lucasteixeira31/Algoritimos-e-Estrutura-de-Dados-II)
+- [Interdisciplinary Project II — Back-End](https://github.com/lucasteixeira31/TrabalhoInterdiciplinar-2026)
 
 </details>
 
