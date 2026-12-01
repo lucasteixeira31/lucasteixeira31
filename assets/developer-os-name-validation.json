@@ -16,10 +16,11 @@
   ],
   "changed_frames": 471,
   "reveal_steps": 202,
-  "sha256": "e913a2e0808a07bf2dbd984f26895bf8cf30cb42734e6cee3f12e46ea241c3a2",
+  "sha256": "f550de6107ae6046ddadcdb59b1fd9cf5a8e555942fd8d0fe90f9aa768264498",
   "bytes": 7897836,
   "source_blob": "1e6658230697671e77f40d2a6f660019b701cb0e",
   "timing_factor_before_start": 0.8,
-  "minimum_prefix_duration_ms": 11,
-  "timing_factor_scope": "aggregate prefix; integer millisecond rounding"
+  "minimum_prefix_duration_ms": 17,
+  "timing_factor_scope": "aggregate prefix; integer millisecond rounding",
+  "lead_in_cadence": "five-frame smoothing; original long pauses retained"
 }

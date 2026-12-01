@@ -150,15 +150,23 @@ jobs:
           print('Encoding')
           # Accelerate only the lead-in; preserve push/reveal/finale durations.
           durations=[(d*4+2)//5 if i<start_i else d for i,d in enumerate(durations)]
-          target_ms=sum(durations[:start_i]); floor_ms=11
-          weights=[max(0,d-floor_ms) for d in durations[:start_i]]
-          remaining=target_ms-floor_ms*start_i; total_weight=sum(weights)
-          assert remaining>=0 and total_weight>0
-          allocated=[floor_ms+remaining*w//total_weight for w in weights]
-          order=sorted(range(start_i),key=lambda i:(-(remaining*weights[i]%total_weight),i))
-          for i in order[:target_ms-sum(allocated)]: allocated[i]+=1
-          durations[:start_i]=allocated
-          assert sum(allocated)==target_ms and min(allocated)>=11
+          old=durations.copy();start=start_i
+          fixed={i for i in range(start) if old[i]>=300};assert fixed=={0,384,444}
+          active=[i for i in range(start) if i not in fixed];smooth=[]
+          for i in active:
+           # Triangular five-frame local average, bounded by long acting pauses.
+           l=max([j+1 for j in fixed if j<i]+[0]);h=min([j for j in fixed if j>i]+[start])
+           pairs=[(j,3-abs(j-i)) for j in range(max(l,i-2),min(h,i+3))]
+           smooth.append(sum(old[j]*w for j,w in pairs)/sum(w for _,w in pairs))
+          floor=17;budget=sum(old[:start])-sum(old[i] for i in fixed);remaining=budget-floor*len(active);assert remaining>=0
+          weights=[max(0,v-floor) for v in smooth];sw=sum(weights)
+          exact=[remaining*w/sw for w in weights];alloc=[floor+int(v) for v in exact]
+          order=sorted(range(len(active)),key=lambda i:(-(exact[i]-int(exact[i])),i))
+          for i in order[:budget-sum(alloc)]:alloc[i]+=1
+          d=old.copy()
+          for i,v in zip(active,alloc):d[i]=v
+          assert sum(d)==sum(old) and d[start:]==old[start:] and min(d[:start])>=17
+          durations=d
           frames[0].save(target,format='WEBP',save_all=True,append_images=frames[1:],duration=durations,loop=loop,lossless=True,quality=100,method=2,exact=True)
           del frames
           with Image.open(target) as out:
