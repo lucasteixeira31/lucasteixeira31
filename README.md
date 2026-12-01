@@ -165,8 +165,6 @@ Development was AI-assisted. I defined the requirements and validated the origin
 <details>
 <summary><strong>✉️ &nbsp; Contact</strong></summary>
 
-<ul>
-<li>&ensp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/technology-icons/github-light.svg" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="18" height="18" align="middle" /></picture>&ensp;&ensp;<a href="https://github.com/lucasteixeira31">GitHub</a></li>
-</ul>
+- <a href="https://github.com/lucasteixeira31"><img src="assets/contact-icons/github-link.svg" width="78" height="20" alt="GitHub" /></a>
 
 </details>
