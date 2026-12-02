@@ -1,0 +1,28 @@
+name: Developer OS — counter preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/inspect-counter.py'
+      - '.github/workflows/counter-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install decoder
+        run: python3 -m pip install Pillow==12.3.0
+      - name: Inspect approved WebP and sample counter track
+        run: python3 scripts/inspect-counter.py
+      - name: Preserve inspection evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: counter-preflight
+          path: counter-preflight-output/
+          retention-days: 7
