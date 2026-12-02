@@ -1,0 +1,32 @@
+name: Developer OS — prepared renderer benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'services/counter-validation/prepared_renderer.py'
+      - 'services/counter-validation/renderer.py'
+      - 'services/counter-validation/benchmark_renderer.py'
+      - '.github/workflows/counter-prepared-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned dependencies
+        run: python3 -m pip install Pillow==12.3.0 numpy==2.2.6
+      - name: Compile plan and verify five values without Redis
+        run: python3 -u services/counter-validation/prepared_renderer.py
+      - name: Preserve report and compiled plan
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: counter-prepared-benchmark
+          path: services/counter-validation/prepared-benchmark-output/
+          if-no-files-found: warn
+          retention-days: 7
