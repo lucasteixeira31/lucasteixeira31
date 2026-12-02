@@ -1,0 +1,28 @@
+name: Developer OS — numeric-only WebP proof
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/prove-counter-webp.py'
+      - '.github/workflows/counter-webp-proof.yml'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install image libraries
+        run: python3 -m pip install Pillow==12.3.0 numpy
+      - name: Generate and verify sample counter animation
+        run: python3 -u scripts/prove-counter-webp.py
+      - name: Preserve proof artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: counter-webp-proof
+          path: counter-patch-output/
+          retention-days: 7
