@@ -1,12 +1,13 @@
 """Protected preview of the live WebP counter. Production counting is disabled."""
-import os, hashlib, threading, time, secrets
+import os, hashlib, threading, time, secrets, json
 from datetime import datetime, timezone
 from functools import lru_cache
 from urllib.parse import urlsplit
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
-from renderer import render_bytes, EXPECTED
+from renderer import EXPECTED
+from benchmark_renderer import render_candidate
 
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
 ASSET_URL="https://raw.githubusercontent.com/lucasteixeira31/lucasteixeira31/37a4317102ca2972a784b391d5ad3439962c85eb/experiments/developer-os-refined-v3-once.webp"
@@ -54,7 +55,7 @@ def asset():
 
 @app.get("/health")
 def health():
-    return {"status":"ok","format":"webp","mode":"protected-validation","counting":False,"production_counter_mutated":False}
+    return {"status":"ok","format":"webp","mode":"protected-validation","renderer":"delta-reuse-v1","counting":False,"production_counter_mutated":False}
 
 @app.get("/validate-redis")
 def validate_redis():
@@ -72,9 +73,10 @@ def validate_redis():
     except Exception:raise HTTPException(503,"Redis validation failed")
 
 @app.get("/validate-animation.webp")
-def validate_animation():
+def validate_animation(metrics: bool = False):
     if not LOCK.acquire(blocking=False):raise HTTPException(429,"Render busy")
     try:
+        request_start=time.monotonic()
         raw=asset()
         now=datetime.now(timezone.utc)
         day=PREFIX+":day:"+now.strftime("%Y%m%d")
@@ -83,7 +85,11 @@ def validate_animation():
         if not isinstance(result,list) or len(result)!=2 or result[0]!=1:raise HTTPException(429,"Validation budget exhausted")
         value=int(result[1])
         start=time.monotonic()
-        image=render_bytes(raw,value)
+        image, stats=render_candidate(raw,value)
+        if len(image)>MAX_BYTES:raise RuntimeError("Rendered image exceeds limit")
+        report={**stats,"renderer":"delta-reuse-v1","namespace":"isolated-validation","production_counter_mutated":False,"request_processing_seconds":time.monotonic()-request_start,"sha256":hashlib.sha256(image).hexdigest()}
+        print(json.dumps(report),flush=True)
+        if metrics:return report
         def stream():
             for pos in range(0,len(image),65536):yield image[pos:pos+65536]
         return StreamingResponse(stream(),media_type="image/webp",headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Validation-Counter":str(value),"X-Render-Ms":str(round((time.monotonic()-start)*1000)),"X-Verified-Frames":"853"})
