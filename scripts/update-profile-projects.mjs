@@ -47,6 +47,61 @@ function replaceBlock(text,body,category){
   return text.slice(0,a)+start+"\n"+body+"\n"+text.slice(b);
 }
 
+function renderDiscussions(nodes,owner){
+  const rows=new Map();
+  const lower=owner.toLowerCase();
+  const safeName=/^[A-Za-z0-9_.-]+$/;
+  const escapeText=s=>s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\\`*_\[\]~]/g,"\\function selfTest(){");
+  for(const d of nodes){
+    const r=d?.repository,login=r?.owner?.login;
+    if(d?.author?.login?.toLowerCase()!==lower||r?.isPrivate!==false||r?.visibility!=="PUBLIC"||typeof login!=="string"||login.toLowerCase()===lower||!safeName.test(login)||typeof r.name!=="string"||!safeName.test(r.name)||!Number.isSafeInteger(d.number)||d.number<1||typeof d.title!=="string"||!d.title.trim()||typeof d.closed!=="boolean"||!Number.isFinite(Date.parse(d.createdAt)))continue;
+    const url=`https://github.com/${login}/${r.name}/discussions/${d.number}`;
+    if(d.url!==url)continue;
+    const status=d.answerChosenAt?"Answered":d.closed?"Closed":"Open";
+    rows.set(url,{url,label:`${escapeText(r.name)} — ${escapeText(d.title)} (Discussion #${d.number})`,status,created:Date.parse(d.createdAt)});
+  }
+  return [...rows.values()].sort((a,b)=>b.created-a.created||a.url.localeCompare(b.url)).map(d=>`- [${d.label}](${d.url}) — ${d.status}.`).join("\n");
+}
+
+async function getDiscussions(owner,token){
+  if(!token)throw Error("No GitHub Actions token");
+  const query=`query PortfolioDiscussions($login: String!, $after: String) {
+    user(login: $login) {
+      login
+      repositoryDiscussions(first: 100, after: $after, orderBy: {field: CREATED_AT, direction: DESC}) {
+        pageInfo { hasNextPage endCursor }
+        nodes { number title url createdAt closed answerChosenAt author { login } repository { name isPrivate visibility owner { login } } }
+      }
+    }
+  }`;
+  const nodes=[],seen=new Set();
+  let after=null;
+  for(let page=0;page<100;page++){
+    const response=await fetch("https://api.github.com/graphql",{method:"POST",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({query,variables:{login:owner,after}}),signal:AbortSignal.timeout(30000)});
+    if(!response.ok)throw Error("Discussion API HTTP "+response.status);
+    const body=await response.json();
+    const user=body.data?.user,connection=user?.repositoryDiscussions;
+    if(body.errors?.length||user?.login?.toLowerCase()!==owner.toLowerCase()||!Array.isArray(connection?.nodes)||typeof connection?.pageInfo?.hasNextPage!=="boolean")throw Error("Discussion API returned incomplete or inaccessible data");
+    nodes.push(...connection.nodes);
+    if(!connection.pageInfo.hasNextPage)return nodes;
+    after=connection.pageInfo.endCursor;
+    if(typeof after!=="string"||!after||seen.has(after))throw Error("Invalid discussion pagination");
+    seen.add(after);
+  }
+  throw Error("Discussion pagination limit reached");
+}
+
+function discussionSelfTest(){
+  const owner="example";
+  const d={number:12,title:"Fix [clipboard]",url:"https://github.com/upstream/project/discussions/12",createdAt:"2026-12-01T00:00:00Z",closed:false,answerChosenAt:null,author:{login:owner},repository:{name:"project",isPrivate:false,visibility:"PUBLIC",owner:{login:"upstream"}}};
+  const second={...d,number:13,url:"https://github.com/upstream/project/discussions/13",title:"Another fix",createdAt:"2026-12-02T00:00:00Z",closed:true,answerChosenAt:"2026-12-02T01:00:00Z"};
+  const rows=renderDiscussions([d,d,second,{...d,title:"PRIVATE",repository:{...d.repository,isPrivate:true,visibility:"PRIVATE"}},{...d,title:"OWN",repository:{...d.repository,owner:{login:owner}}},{...d,title:"WRONG",author:{login:"other"}},{...d,title:"BAD LINK",url:"https://example.com"}],owner);
+  if(rows.split("\n").length!==2||!rows.startsWith("- [project — Another fix")||!rows.includes("Answered.")||!rows.includes("Fix \\[clipboard\\]")||!rows.includes("Open.")||/PRIVATE|OWN|WRONG|BAD LINK/.test(rows))throw Error("Discussion privacy/render test failed");
+  const closed=renderDiscussions([{...d,closed:true}],owner);
+  if(!closed.endsWith("Closed."))throw Error("Discussion status test failed");
+  if(renderDiscussions([{...d,repository:{...d.repository,visibility:"INTERNAL"}}],owner)!=="")throw Error("Non-public discussion test failed");
+}
+
 function selfTest(){
   const owner="example",now=Date.parse("2026-12-01T00:00:00Z");
   const b={owner:{login:owner},private:false,created_at:"2026-11-29",pushed_at:"2026-11-30",topics:[]};
@@ -71,8 +126,9 @@ function selfTest(){
   let rejected=false;try{replaceBlock("missing",md,"PROJECTS")}catch{rejected=true}check(rejected);
 }
 selfTest();
+discussionSelfTest();
 if(process.argv.includes("--test")) {
-  console.log("Project classification and privacy self-tests passed.");
+  console.log("Project and discussion classification, rendering and privacy self-tests passed.");
 } else {
   const owner=process.env.PORTFOLIO_OWNER;
   if(!owner||!/^[a-zA-Z0-9-]+$/.test(owner))throw Error("Invalid owner");
@@ -123,6 +179,18 @@ if(process.argv.includes("--test")) {
   const original=await readFile("README.md","utf8");
   let updated=original;
   for(const category of Object.keys(classified))updated=replaceBlock(updated,render(classified[category],owner,privateEnabled,category),category);
+  // Use the workflow token only; never query discussions with private metadata credentials.
+  try {
+    const discussions=await getDiscussions(owner,publicToken);
+    const list=renderDiscussions(discussions,owner);
+    // A zero-result response can indicate restricted token visibility. Keep known
+    // public entries rather than silently replacing them with an empty list.
+    if(!list && /<!-- BEGIN AUTO DISCUSSIONS -->[\s\S]*?https:\/\/github\.com\/[\s\S]*?<!-- END AUTO DISCUSSIONS -->/.test(original))throw Error("No visible public discussions; preserving existing section");
+    updated=replaceBlock(updated,list||"_No public discussions listed._","DISCUSSIONS");
+    console.log("Public discussion list refreshed.");
+  } catch(error) {
+    console.warn("::warning::Discussion refresh unavailable; existing contribution list preserved. Check GitHub token access.");
+  }
   if(updated!==original)await writeFile("README.md",updated);
   const authorizedCount=Object.values(classified).flat().filter(r=>r.visibility==="Private"&&!/^Private projects \(\d+\)$/.test(r.name)).length;
   console.log("Project table processed; authorized private names: "+authorizedCount+". No private repository names logged.");
