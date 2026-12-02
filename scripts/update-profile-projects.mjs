@@ -99,6 +99,18 @@ if(process.argv.includes("--test")) {
   if(privateEnabled && !owned.some(r=>r.owner?.login?.toLowerCase()===owner.toLowerCase()))throw Error("Metadata token returned no owned repositories; refusing to publish misleading results");
   console.log(privateEnabled?"Authenticated repository metadata query succeeded.":"Public-only repository metadata query succeeded.");
   const repos=[...new Map([...publicRepos,...owned].map(r=>[r.id,r])).values()];
+  // Read private topics explicitly; fail closed if the metadata request fails.
+  let privateTopicsRead=0, privateTopicOptIns=0;
+  for(const r of repos){
+    if(r.private!==true||r.owner?.login?.toLowerCase()!==owner.toLowerCase()||typeof r.name!=="string"||!/^[a-zA-Z0-9_.-]+$/.test(r.name))continue;
+    const details=await get("/repos/"+owner+"/"+encodeURIComponent(r.name)+"/topics",privateToken);
+    if(!Array.isArray(details.names)||details.names.some(n=>typeof n!=="string"))throw Error("Invalid private repository topics response");
+    r.topics=details.names;
+    privateTopicsRead++;
+    if(r.topics.includes("portfolio-public-name"))privateTopicOptIns++;
+  }
+  console.log("Private topics checked: "+privateTopicsRead+"; repositories with opt-in topic: "+privateTopicOptIns+". No names logged.");
+
   const released=new Set();
   for(const r of repos){
     if(r.private!==false||r.archived||r.fork||r.owner?.login?.toLowerCase()!==owner.toLowerCase()||!r.name||!/^[a-zA-Z0-9_.-]+$/.test(r.name))continue;
