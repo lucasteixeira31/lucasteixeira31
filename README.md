@@ -1,4 +1,4 @@
-<img src="experiments/developer-os-refined-v3-once.webp" alt="Developer OS — animated introduction" width="896" height="181" />
+<img src="https://developer-os-alpha.vercel.app/animation.webp" alt="Developer OS — animated introduction" width="896" height="181" />
 
 <details>
 <summary><strong>👨‍💻 &nbsp; About me</strong></summary>
