@@ -1,0 +1,31 @@
+name: Developer OS — renderer optimization benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'services/counter-validation/benchmark_renderer.py'
+      - 'services/counter-validation/renderer.py'
+      - '.github/workflows/counter-renderer-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned dependencies
+        run: python3 -m pip install Pillow==12.3.0 numpy==2.2.6
+      - name: Compare original and candidate without Redis
+        run: python3 -u services/counter-validation/benchmark_renderer.py
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: counter-renderer-benchmark
+          path: counter-optimization-output/benchmark.json
+          if-no-files-found: warn
+          retention-days: 7
