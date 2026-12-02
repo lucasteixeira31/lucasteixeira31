@@ -51,7 +51,7 @@ function renderDiscussions(nodes,owner){
   const rows=new Map();
   const lower=owner.toLowerCase();
   const safeName=/^[A-Za-z0-9_.-]+$/;
-  const escapeText=s=>s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\\`*_\[\]~]/g,"\\function selfTest(){");
+  const escapeText=s=>s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\\`*_\[\]~]/g,"\\$&");
   for(const d of nodes){
     const r=d?.repository,login=r?.owner?.login;
     if(d?.author?.login?.toLowerCase()!==lower||r?.isPrivate!==false||r?.visibility!=="PUBLIC"||typeof login!=="string"||login.toLowerCase()===lower||!safeName.test(login)||typeof r.name!=="string"||!safeName.test(r.name)||!Number.isSafeInteger(d.number)||d.number<1||typeof d.title!=="string"||!d.title.trim()||typeof d.closed!=="boolean"||!Number.isFinite(Date.parse(d.createdAt)))continue;
