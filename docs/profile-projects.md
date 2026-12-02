@@ -1,6 +1,6 @@
 # Automatic portfolio project categories
 
-Refreshes every six hours on the default branch and on relevant pushes. Updates only the three marked blocks in README.md.
+Refreshes every six hours on the default branch and on relevant pushes. Updates only the four marked blocks in README.md.
 
 - Academic projects: academic or academic-project topics, or the two existing academic repositories.
 - Completed & published projects: completed topic = Completed; public repositories with a published release = Published (not assumed complete).
@@ -11,3 +11,9 @@ Refreshes every six hours on the default branch and on relevant pushes. Updates 
 - Scheduled execution requires the workflow on the default branch. No external server.
 
 Test: node scripts/update-profile-projects.mjs --test.
+
+## Open-source contributions
+
+The DISCUSSIONS block is refreshed by the same workflow using the GitHub GraphQL `user.repositoryDiscussions` connection. Only discussions authored by the portfolio owner in public third-party repositories are eligible. Own repositories, private/internal repositories, and comments authored on someone else's discussion are excluded. Links, titles, and discussion status (Open, Answered, Closed) are shown; an answered discussion does not mean a merged pull request. No branch name or repository topic is required.
+
+The discussion query uses only the workflow GITHUB_TOKEN with discussions: read, never the private metadata token. An API error or unexpectedly empty result preserves the existing block and emits a workflow warning. If the token cannot access public discussions in other repositories, the discussion query requires further authentication review before enabling any new credentials.
