@@ -121,8 +121,9 @@ def animation(request: Request):
         def stream():
             for pos in range(0,len(image),65536):yield image[pos:pos+65536]
         return StreamingResponse(stream(),media_type="image/webp",headers={
-            "Cache-Control":"public, max-age=60",
-            "Vercel-CDN-Cache-Control":"public, s-maxage=300",
+            "Cache-Control":"no-store, no-cache, max-age=0, must-revalidate",
+            "CDN-Cache-Control":"no-store",
+            "Vercel-CDN-Cache-Control":"no-store",
             "X-Content-Type-Options":"nosniff",
             "X-Render-Ms":str(elapsed),"X-Structural-Frames":"853",
             "X-Animation-Counter":str(value)})
