@@ -112,5 +112,6 @@ if(process.argv.includes("--test")) {
   let updated=original;
   for(const category of Object.keys(classified))updated=replaceBlock(updated,render(classified[category],owner,privateEnabled,category),category);
   if(updated!==original)await writeFile("README.md",updated);
-  console.log("Project table processed; no private repository metadata logged.");
+  const authorizedCount=Object.values(classified).flat().filter(r=>r.visibility==="Private"&&!/^Private projects \(\d+\)$/.test(r.name)).length;
+  console.log("Project table processed; authorized private names: "+authorizedCount+". No private repository names logged.");
 }
