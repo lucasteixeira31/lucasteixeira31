@@ -19,7 +19,7 @@ function classify(repos,owner,now,released,privateEnabled){
       if(activity<now-90*86400000)continue;
       category="PROJECTS";status="Recently active";
     }
-    if(r.private&&!(category==="PROJECTS"&&t.has("portfolio-public-name")&&t.has("in-development")&&status==="In progress")){
+    if(r.private&&!t.has("portfolio-public-name")){
       counts[category][status]=(counts[category][status]||0)+1;
     }else out[category].push({name:r.name,visibility:r.private?"Private":"Public",status});
   }
@@ -50,16 +50,21 @@ function replaceBlock(text,body,category){
 function selfTest(){
   const owner="example",now=Date.parse("2026-12-01T00:00:00Z");
   const b={owner:{login:owner},private:false,created_at:"2026-11-29",pushed_at:"2026-11-30",topics:[]};
-  const fixtures=[{...b,name:"new-public"},{...b,name:"secret-active",private:true},{...b,name:"allowed-private",private:true,topics:["in-development","portfolio-public-name"]},{...b,name:"private-completed",private:true,topics:["completed","portfolio-public-name"]},{...b,name:"private-school",private:true,topics:["academic"]},{...b,name:"released"},{...b,name:"active-release",topics:["in-development"]},{...b,name:"done",topics:["completed"]},{...b,name:"held",topics:["on-hold"]},{...b,name:"school",topics:["academic","in-development"]},{...b,name:"TrabalhoInterdiciplinar-2026"},{...b,name:"hidden",private:true,topics:["confidential","in-development","portfolio-public-name"]},{...b,name:"fork",fork:true},{...b,name:"archived",archived:true},{...b,name:"example"},{...b,name:"old",created_at:"2025-01-01",pushed_at:"2025-01-01"}];
+  const fixtures=[{...b,name:"new-public"},{...b,name:"secret-active",private:true},{...b,name:"allowed-private",private:true,topics:["portfolio-public-name"]},{...b,name:"private-completed",private:true,topics:["completed","portfolio-public-name"]},{...b,name:"private-school",private:true,topics:["academic"]},{...b,name:"released"},{...b,name:"active-release",topics:["in-development"]},{...b,name:"done",topics:["completed"]},{...b,name:"held",topics:["on-hold"]},{...b,name:"school",topics:["academic","in-development"]},{...b,name:"TrabalhoInterdiciplinar-2026"},{...b,name:"hidden",private:true,topics:["confidential","in-development","portfolio-public-name"]},{...b,name:"fork",fork:true},{...b,name:"archived",archived:true},{...b,name:"example"},{...b,name:"old",created_at:"2025-01-01",pushed_at:"2025-01-01"}];
   const rows=classify(fixtures,owner,now,new Set(["released","active-release"]),true);
   const check=x=>{if(!x)throw Error("Self-test failure")};
   check(rows.PROJECTS.length===5&&rows.COMPLETED.length===3&&rows.ACADEMIC.length===3);
+  check(rows.PROJECTS.find(r=>r.name==="allowed-private").status==="Recently active");
+  check(rows.COMPLETED.find(r=>r.name==="private-completed").status==="Completed");
   check(rows.COMPLETED.find(r=>r.name==="released").status==="Published");
   check(rows.PROJECTS.find(r=>r.name==="active-release").status==="In progress");
   check(rows.COMPLETED.find(r=>r.name==="done").status==="Completed");
   const md=Object.keys(rows).map(k=>render(rows[k],owner,true,k)).join("\n");
-  check(!["secret-active","private-completed","private-school","hidden","archived"].some(n=>md.includes(n)));
+  check(!["secret-active","private-school","hidden","archived"].some(n=>md.includes(n)));
+  check(md.includes("private-completed")&&!md.includes("https://github.com/example/private-completed")&&!md.includes("https://github.com/example/allowed-private"));
   check(md.includes("allowed-private")&&md.includes("Private projects (1)"));
+  const revoked=classify(fixtures.map(r=>r.name==="allowed-private"?{...r,topics:[]}:r),owner,now,new Set(["released","active-release"]),true);
+  check(!revoked.PROJECTS.some(r=>r.name==="allowed-private")&&revoked.PROJECTS.some(r=>r.name==="Private projects (2)"));
   check(Object.values(classify(fixtures,owner,now,new Set(["released"]),false)).flat().every(r=>r.visibility==="Public"));
   const original="before\n<!-- BEGIN AUTO PROJECTS -->\nold\n<!-- END AUTO PROJECTS -->\nafter";
   const updated=replaceBlock(original,md,"PROJECTS");check(updated.startsWith("before\n")&&updated.endsWith("\nafter")&&replaceBlock(updated,md,"PROJECTS")===updated);
