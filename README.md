@@ -120,7 +120,9 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 
 <br />
 
+<!-- BEGIN AUTO DISCUSSIONS -->
 - [Deskflow — X11 clipboard preservation (Discussion #10444)](https://github.com/deskflow/deskflow/discussions/10444) — bug investigation, tested fix proposed, and upstream discussion. Submission pending.
+<!-- END AUTO DISCUSSIONS -->
 
 </details>
 
