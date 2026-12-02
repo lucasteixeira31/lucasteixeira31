@@ -1,0 +1,33 @@
+name: Remove merged experimental branch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/remove-approved-experiment.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify approved commit is preserved and delete only approved branch
+        env:
+          APPROVED: '37a4317102ca2972a784b391d5ad3439962c85eb'
+          TARGET_REF: 'refs/heads/test/developer-os-camo-20261201'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git merge-base --is-ancestor "$APPROVED" origin/main
+          remote_sha="$(git ls-remote --heads origin "$TARGET_REF" | cut -f1)"
+          if [ -z "$remote_sha" ]; then
+            echo "Experimental branch already absent."
+            exit 0
+          fi
+          test "$remote_sha" = "$APPROVED"
+          git push --force-with-lease="$TARGET_REF:$APPROVED" origin ":$TARGET_REF"
+          test -z "$(git ls-remote --heads origin "$TARGET_REF")"
+          echo "Approved experimental branch deleted; all commits retained on main."
