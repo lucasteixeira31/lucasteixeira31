@@ -21,7 +21,12 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 <!-- BEGIN AUTO PROJECTS -->
 | Project | Visibility | Status |
 | --- | --- | --- |
-| Private projects (9) | Private | Recently active |
+| canvas-academico-mcp | Private | Recently active |
+| comparador-inteligente-compras | Private | Recently active |
+| CorrigeMoodle | Private | Recently active |
+| pixelhack | Private | Recently active |
+| saas-sistema-financeiro | Private | Recently active |
+| Private projects (4) | Private | Recently active |
 <!-- END AUTO PROJECTS -->
 
 </details>
