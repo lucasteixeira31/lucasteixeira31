@@ -65,7 +65,7 @@ def field(a):
 
 def digits(value):
     if not 0<=value<=999999: raise ValueError("proof supports six-digit counters only")
-    label=f"{value:06,d}"
+    label=f"{value:07,d}"
     # Original field is a compact horizontal badge, with approximately
     # 62 x 8 px lettering; match the existing bold white presentation.
     font=ImageFont.truetype(FONT,64)
@@ -82,10 +82,12 @@ def patch(a,rect,mask):
     out[t:b,l:r]=np.asarray(tile)
     return out
 
-def replacement_frame(prev,current,ms):
+def replacement_frame(prev,current,ms,full=False):
     changed=np.any(prev!=current,axis=2)
     yy,xx=np.where(changed)
-    if len(xx):
+    if full:
+        x=y=0;right,bottom=SIZE
+    elif len(xx):
         x=int(xx.min())//2*2;y=int(yy.min())//2*2
         right=int(xx.max())+1;bottom=int(yy.max())+1
     else:
@@ -118,10 +120,11 @@ def run(value=123456):
             original=rgba(im)
             rect=field(original)
             target=patch(original,rect,mask) if rect else original
+            first_patch=bool(rect) and not active
             if rect: active=True
             track.append(rect)
             ms=int.from_bytes(payload[12:15],"little")
-            output.append(replacement_frame(prev,target,ms) if active else raw)
+            output.append(replacement_frame(prev,target,ms,full=first_patch) if active else raw)
             prev=target
             index+=1
     assert index==853 and any(track) and track[-1]==(799,85,875,100),track[-1]
