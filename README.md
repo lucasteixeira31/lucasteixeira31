@@ -121,7 +121,8 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 <br />
 
 <!-- BEGIN AUTO DISCUSSIONS -->
-- [Deskflow — X11 clipboard preservation (Discussion #10444)](https://github.com/deskflow/deskflow/discussions/10444) — bug investigation, tested fix proposed, and upstream discussion. Submission pending.
+- [deskflow — Proposal: X11 key mapping fix with optional bidirectional Caps Lock synchronization (Discussion #10450)](https://github.com/deskflow/deskflow/discussions/10450) — Open.
+- [deskflow — How can I contribute a tested fix for the loss of local clipboard contents in X11 when clipboard sharing is disabled? (Discussion #10444)](https://github.com/deskflow/deskflow/discussions/10444) — Open.
 <!-- END AUTO DISCUSSIONS -->
 
 </details>
