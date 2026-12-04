@@ -26,7 +26,7 @@ Development, creativity, and technology guide the growth of my portfolio. My int
 | pixelhack | Private | Recently active |
 | QBank-Manager-for-Moodle | Private | Recently active |
 | saas-sistema-financeiro | Private | Recently active |
-| Private projects (5) | Private | Recently active |
+| Private projects (6) | Private | Recently active |
 <!-- END AUTO PROJECTS -->
 
 </details>
